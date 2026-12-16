@@ -36,7 +36,7 @@ industry to one company is your inference, so say so. Their "helps" / "hurts"
 follows the driver's move: check its direction (`list_pool_driver_moves`)
 and state it.
 
-Present it as a short timeline or chain, each step with its `story_id` and how
+Present it as a short timeline or chain, each step with its headline and how
 it joins (`follows` / `followed_by` / `related`, or the knock-on's reason),
 then the reach, then what's still open. Give `app_url` when you walked the
 graph. A `note` saying linked stories were left out means they are older than

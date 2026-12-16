@@ -95,10 +95,9 @@ not that none are left.
 4. **Totals count stories, not events.** Several stories can report one event.
    Group them, count the event once, and say "n reports". Don't headline the
    raw `challenge` / `support` totals or the `counts` string.
-5. **Judge each lead on its `evidence` sentence.** Cite it if the sentence
-   speaks to the statement. If it speaks to the opposite side, present it
-   there. If it doesn't speak to the statement at all, leave it out and say how
-   many you left out.
+5. **Read each lead's `evidence` sentence.** A story that looks unrelated is
+   usually an indirect hit: present it as one and say the link isn't shown,
+   don't drop it or move it to the other side.
 6. **`reasoning`** says what the story does to its nodes, not its link to the
    statement. The link is your reading: mark it as your inference.
 7. **`names` and `reaches`** per node: `names` counts stories that name the
@@ -108,8 +107,7 @@ not that none are left.
    the check didn't return (`list_pool_driver_moves`, `list_pool_stories`),
    show them as context, labelled as such, and offer a reworded check or a
    longer window with its price.
-9. **`worth_a_look`** holds close calls: mention them only after checking
-   their headline speaks to the statement.
+9. **`worth_a_look`** holds close calls: show them as close calls.
 
 Drill into a count with `get_pool_thesis_check_evidence`: by `node_id` for one
 driver, sector, part or company; by `stance`; by `strength=low` for the
@@ -117,10 +115,13 @@ indirect leads.
 
 ## Presenting it
 
-- Lead with what was read (stories, window, scope) and `by_strength`.
+- If the result says it's shown as a Wealthink card, don't restate it: add a
+  sentence or two, and flag a missed subject.
+- Otherwise lead with what was read (stories, window, scope) and `by_strength`.
 - Then the challenging stories and the supporting stories, each grouped by
-  event, with publisher, `[headline](url)` or the evidence sentence, and
-  `story_id`.
+  event: up to 3 a side, indirect ones included, and offer the rest. Give
+  publisher, `[headline](url)` or the evidence sentence, and strength as
+  Direct, Clear or Indirect (high, medium, low).
 - Say what was charged (`charged_inr`; nothing when `null`).
 - Never call the view right or wrong, and never say the events lean for or
   against it. A stored check doesn't change; a different wording is a new
