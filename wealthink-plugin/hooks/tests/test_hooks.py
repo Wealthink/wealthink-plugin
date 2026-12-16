@@ -120,10 +120,27 @@ def _():
     assert "every day" in out["permissionDecisionReason"], out
 
 
+@case("update_window_change_asks")
+def _():
+    out = run("schedule_gate.py", {"tool_name": UPDATE, "tool_input": {"window": "30d"}})
+    assert out["permissionDecision"] == "ask", out
+    reason = out["permissionDecisionReason"]
+    assert "30d" in reason and "price" in reason, reason
+    assert reason.count("30d") == 1, reason
+
+
+@case("update_auto_window_asks")
+def _():
+    out = run("schedule_gate.py", {"tool_name": UPDATE, "tool_input": {"auto_window": True}})
+    assert out["permissionDecision"] == "ask", out
+    assert "plan default" in out["permissionDecisionReason"], out
+
+
 @case("update_pause_or_reword_is_silent")
 def _():
     for tool_input in ({"schedule_status": "paused"}, {"schedule_status": "off"},
-                       {"text": "New wording"}, {"window": "30d"}):
+                       {"schedule_status": "off", "window": "30d"},
+                       {"text": "New wording"}, {"auto_window": False}):
         assert run("schedule_gate.py", {"tool_name": UPDATE, "tool_input": tool_input}) == {}, tool_input
 
 

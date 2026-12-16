@@ -409,8 +409,11 @@ assumption is free.
 ### Versions
 
 Every write takes the portfolio's current `version` and returns the next one;
-make writes one at a time. On 409 `PORTFOLIO_VERSION_CONFLICT`, read
-`details.current_version` and retry once. `delete_portfolio` and
+make writes one at a time. On 409 `PORTFOLIO_VERSION_CONFLICT`, someone else
+may have changed the portfolio: read it again (`get_portfolio`,
+`list_portfolio_holdings` or `list_portfolio_assumptions`). If the holding or
+assumption you were writing changed, show the user what changed and write only
+after they confirm; if it didn't, write again with the new version. `delete_portfolio` and
 `delete_portfolio_assumption` return nothing: read the portfolio again before
 the next write. Unmatched holdings are matched again on each read, which can
 raise the version: use the one the read returns.
@@ -418,8 +421,12 @@ raise the version: use the one the read returns.
 ### Confirm first
 
 Ask before: deleting a portfolio or an assumption, transferring a portfolio,
-setting `visibility=org` (the whole organisation sees it), and scheduling or
-resuming paid runs. Removed holdings and deleted portfolios can be restored
+setting `visibility=org` (the whole organisation sees it), scheduling or
+resuming paid runs, changing the window or cadence of a scheduled assumption
+(it changes the price of every run), and every `run_portfolio_assumption`:
+each run by hand is a paid check, so name the assumption, its window and its
+price and wait for a yes. Never re-run assumptions to refresh a read: report
+their latest runs instead. Removed holdings and deleted portfolios can be restored
 (`restore_portfolio_holding`, `restore_portfolio`); their paused schedules
 stay paused until resumed with `update_portfolio_assumption(schedule_status="active")`.
 

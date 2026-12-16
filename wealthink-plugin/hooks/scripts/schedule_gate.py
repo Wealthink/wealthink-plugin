@@ -13,7 +13,10 @@ Scoped by the hooks.json matcher to `add_portfolio_assumption` and
 Decision rule:
 - add_portfolio_assumption: ask, unless `scheduled` is false (saved, no runs).
 - update_portfolio_assumption: ask when it turns a schedule on
-  (`schedule_status` "active") or changes the cadence (`every_days`); else silent.
+  (`schedule_status` "active"), changes the cadence (`every_days`) or changes
+  the window each run reads (`window`, `auto_window`), since that changes the
+  price of every run; silent when it only pauses or stops a schedule, or
+  rewords it.
 - Unreadable input or another tool: silent, never blocking; the client's own
   permission prompt still applies.
 """
@@ -60,12 +63,24 @@ def main() -> None:
         subject = f'the assumption "{text}"' if text else "an assumption this hook could not read"
         action = f"This schedules {subject} to run {cadence(every)}"
     elif tool_name.endswith("__update_portfolio_assumption"):
-        if tool_input.get("schedule_status") != "active" and every is None:
+        status = tool_input.get("schedule_status")
+        if status in ("paused", "off"):
+            return
+        new_window = isinstance(window, str) and bool(window)
+        auto = tool_input.get("auto_window") is True
+        if status != "active" and every is None and not new_window and not auto:
             return
         if every is not None:
             action = f"This sets an assumption to run {cadence(every)}"
-        else:
+        elif status == "active":
             action = "This turns on an assumption's schedule"
+        elif auto:
+            action = ("This resets an assumption's window to the plan default, "
+                      "which changes the price of each run")
+        else:
+            action = (f"This sets an assumption's runs to read the last {window} "
+                      "of events, which changes the price of each run")
+            window = None  # already named in the action
     else:
         return
 
