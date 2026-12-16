@@ -70,7 +70,7 @@ def main() -> None:
         return
 
     if isinstance(window, str) and window:
-        action += f", reading the last {window} of news each time"
+        action += f", reading the last {window} of events each time"
 
     reason = (
         f"{action}. Each run is a Wealthink thesis check paid from your "

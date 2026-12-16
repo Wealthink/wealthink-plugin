@@ -1,12 +1,12 @@
 ---
 name: thesis-check
 description: >
-  Find the risk and opportunity leads in recent Indian market news for one
-  view, thesis or reason for holding a stock: Wealthink's Thesis Check reads
+  Find the risk and opportunity leads in recent Indian market events for one
+  view, thesis or reason for shorting or going long on a security: Wealthink's Thesis Check reads
   every story in the window and returns those that challenge or support the
   statement, including indirect, value-chain evidence. Use when the user
   states a view ("I think rate cuts will lift NBFC margins"), asks whether the
-  news backs it or what could break it, or asks about past checks. Each check
+  events back it or what could break it, or asks about past checks. Each check
   is paid from the organisation's wallet; reading past checks is free.
 compatibility: Requires the Wealthink MCP server (https://api.thewealthink.com/mcp, OAuth).
 license: MIT
@@ -28,7 +28,7 @@ Tools and the data model: `wealthink-reference`; payload sample in its
 
 | Tool | Params | Returns |
 |---|---|---|
-| `run_pool_thesis_check` | `statement` (≤ 200 characters), `window` (`24h`, `72h`, `7d`, `30d`; omit for the default), `company_isin` (optional) | Stories searched; leads by strength, driver, sector, part and company; the strongest leads each side with evidence; close calls; what was charged. Or a refusal with a suggested reword |
+| `run_pool_thesis_check` | `statement` (≤ 200 characters), `window` (`24h`, `72h`, `7d`, `30d`; omit for the default), `company_isin` (don't pass it; see below) | Stories searched; leads by strength, driver, sector, part and company; the strongest leads each side with evidence; close calls; what was charged. Or a refusal with a suggested reword |
 | `list_pool_thesis_checks` | `limit`, `cursor` | The user's past checks, newest first, with statement, window, challenge and support counts, stories searched |
 | `get_pool_thesis_check` | `check_id` | One past check, as `run_pool_thesis_check` returned it |
 | `get_pool_thesis_check_evidence` | `check_id`; optional `node_id`, `relation` (`names` / `reaches`), `stance`, `strength`, `sort`, `limit` | The stories behind a count: evidence sentence, stance, strength, nodes, reasoning, story id. Free |
@@ -68,9 +68,14 @@ not that none are left.
   `sector` and `driver` parameters of `list_pool_stories`.
 - State the direction: "Falling crude oil will widen refining margins", not
   "Crude oil affects refiners".
-- Leave `company_isin` out unless the view is about one company only. With it,
-  only stories tagging that company are read, so most of the news on its
-  industry and inputs is left out.
+- **Pass only `statement` and `window`. Don't pass `company_isin`, even when
+  the view is about one company.** Most of the value is in indirect hits:
+  events on the company's industry, inputs, customers and drivers that never
+  name it. With `company_isin`, only stories tagging that company are read
+  (often a handful instead of a thousand), so those value-chain leads are
+  lost. Name the company, or better its industry or driver, in the statement
+  instead. Pass it only if the user explicitly asks to limit the check to
+  stories naming that company, and tell them what that leaves out.
 
 ## Reading the result
 
@@ -111,7 +116,7 @@ indirect leads.
 - Then the risk leads and the opportunity leads, each grouped by event, with
   publisher, `[headline](url)` or the evidence sentence, and `story_id`.
 - Say what was charged (`charged_inr`; nothing when `null`).
-- Never call the view right or wrong, and never say the news leans for or
+- Never call the view right or wrong, and never say the events lean for or
   against it. A stored check doesn't change; a different wording is a new
   check.
 

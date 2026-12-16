@@ -14,7 +14,7 @@ def main() -> None:
         'OAuth. If a Wealthink tool reports "not connected" / 401, use the connect '
         "skill (/mcp → plugin:wealthink:mcp → Authenticate); never ask for an email "
         "or password. Wealthink finds risk and opportunity leads in Indian market "
-        "news for a thesis, theme or strategy. When the user states a view, use the "
+        "events for a thesis, theme or strategy. When the user states a view, use the "
         "thesis-check skill: offer a check with its window and price "
         "(get_my_usage → check_prices), and confirm before the first "
         "run_pool_thesis_check of the conversation; it is paid from the "

@@ -2,8 +2,8 @@
 name: market-pulse
 description: >
   What's moving Indian markets right now: which sectors the last 24 hours of
-  news helped or hurt, which macro drivers are behind it, and which stories
-  are still developing, from Wealthink's linked news map. Use for "what's
+  events helped or hurt, which macro drivers are behind it, and which stories
+  are still developing, from Wealthink's linked event map. Use for "what's
   happening in the market today", "morning brief", "anything big today?".
 compatibility: Requires the Wealthink MCP server (https://api.thewealthink.com/mcp, OAuth). Works with any MCP-capable agent.
 license: MIT
@@ -31,7 +31,7 @@ ids) for the headlines and evidence. `get_pool_node` on a driver (`d:crude`)
 shows everything it reached today without opening stories.
 
 Present counts as counts of stories, not market moves, and cite the story ids
-you lean on. If the pulse says `stale: true`, say the news may be out of date.
+you lean on. If the pulse says `stale: true`, say the events may be out of date.
 If the user wants index or price moves and you have web search, look them up
 and label them as from the web. Close with what's still developing. If the user
 has stated a view on something in the brief, offer a thesis check on it in

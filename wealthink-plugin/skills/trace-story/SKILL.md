@@ -1,7 +1,7 @@
 ---
 name: trace-story
 description: >
-  Follow one Indian market story or chain through Wealthink's linked news map:
+  Follow one Indian market story or chain through Wealthink's linked event map:
   what caused it, what happened next, and which industries and companies it
   reaches through knock-on effects. Use for "why is this happening", "how did
   we get here", "what came of it", "how does crude reach IndiGo", "how does

@@ -1,12 +1,12 @@
 ---
 name: portfolio-monitor
 description: >
-  Save a book of holdings in Wealthink with the reasons for owning each
+  Save a book of securities in Wealthink with the reasons for owning each
   (assumptions), and have Wealthink re-check those reasons against Indian
-  market news on a schedule, surfacing new risk and opportunity leads. Use for
+  market events on a schedule, surfacing new risk and opportunity leads. Use for
   "track my portfolio", "add this holding", "watch my thesis on X", "what am I
   counting on for X", "which of my assumptions changed", or when the user
-  shares a list of holdings. Scheduled runs are paid from the wallet.
+  shares a list of securities. Scheduled runs are paid from the wallet.
 compatibility: Requires the Wealthink MCP server (https://api.thewealthink.com/mcp, OAuth).
 license: MIT
 metadata:
@@ -17,9 +17,9 @@ allowed-tools: mcp__plugin_wealthink_mcp__resolve_holdings mcp__plugin_wealthink
 
 # Portfolio monitor
 
-A **portfolio** is a named book of holdings. An **assumption** is a thesis
+A **portfolio** is a named book of securities. An **assumption** is a thesis
 check saved on a holding (what the user counts on for it) and run on a
-schedule. Each run reads the news in its window and reports new risk and
+schedule. Each run reads the events in its window and reports new risk and
 opportunity leads. Read `thesis-check` for how to write a statement and how to
 read a result; an assumption follows the same rules.
 
@@ -48,7 +48,7 @@ read a result; an assumption follows the same rules.
 - **What to write**: one claim per assumption, as an expectation, naming the
   industry or driver with the map's labels. Don't repeat the company name:
   the server puts it in front, and it counts towards the 200 characters. A run
-  reads all the news in its window, including news that reaches the company
+  reads all the events in its window, including events that reach the company
   through its industry and inputs.
 - **A theme with no single holding** (or a fund's thesis): add a holding named
   after the theme, mark it `not_covered`, and save the assumption on it. On a
@@ -70,7 +70,9 @@ assumption is free.
 - **Before scheduling, tell the user** the cadence, the window, the price per
   run and the monthly maximum (price × assumptions × runs a month), and get a
   yes. The answer's `price_per_run_inr`, `effective_window` and `estimate`
-  confirm it (`wallet_paise_per_week_max` is in paise; ₹1 = 100 paise).
+  confirm it. State every amount to the user in rupees (₹), with decimals
+  if needed, never in paise. The server's `wallet_paise_per_week_max` is the
+  one field counted in paise: divide it by 100 (39900 is ₹399 a week).
 - `scheduled=false` saves an assumption with no schedule and no charge; run it
   by hand with `run_portfolio_assumption` (one paid check).
 - In Claude Code the plugin itself asks the user before any call that starts a

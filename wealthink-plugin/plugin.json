@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wealthink",
   "version": "0.6.0",
-  "description": "Wealthink finds risk and opportunity leads in Indian market news for a thesis, theme or strategy. State a view and its Thesis Check reads every story in the window and returns the ones that challenge or support it, with evidence; save the reasons you own each holding and it re-checks them on a schedule. Also maps how stories, macro drivers, sectors, industries and companies connect.",
+  "description": "Wealthink finds risk and opportunity leads in Indian market events for a thesis, theme or strategy. State a view and its Thesis Check reads every story in the window and returns the ones that challenge or support it, with evidence; save the reasons you own each holding and it re-checks them on a schedule. Also maps how stories, macro drivers, sectors, industries and companies connect.",
   "author": {
     "name": "Wealthink",
     "email": "support@thewealthink.com",
@@ -14,7 +14,8 @@
   "keywords": [
     "finance",
     "india",
-    "equities",
+    "securities",
+    "market-events",
     "market-news",
     "thesis-check",
     "risk-monitoring",
@@ -27,7 +28,7 @@
       "interface": {
         "displayName": "Wealthink for agents",
         "shortDescription": "Risk and opportunity leads for your thesis",
-        "longDescription": "Wealthink finds risk and opportunity leads in Indian market news for a thesis, theme or strategy. State a view and Thesis Check reads every story in the window, including value-chain news that never names your company, and returns the leads that challenge or support it, each with its evidence sentence and source. Save a book and the reasons you own each holding, and Wealthink re-checks them on a schedule. Built for research analysts and fund managers.",
+        "longDescription": "Wealthink finds risk and opportunity leads in Indian market events for a thesis, theme or strategy. State a view and Thesis Check reads every story in the window, including value-chain events that never name your company, and returns the leads that challenge or support it, each with its evidence sentence and source. Save a book and the reasons you own each holding, and Wealthink re-checks them on a schedule. Built for research analysts and fund managers.",
         "developerName": "Wealthink",
         "logo": "./assets/logo.png",
         "logoDark": "./assets/logo-dark.png",

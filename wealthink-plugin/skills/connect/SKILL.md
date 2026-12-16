@@ -2,7 +2,7 @@
 name: connect
 description: >
   Set up and verify the connection to Wealthink, which finds risk and
-  opportunity leads in Indian market news for a thesis, theme or strategy, from
+  opportunity leads in Indian market events for a thesis, theme or strategy, from
   any AI agent: add the Wealthink MCP server, sign in with OAuth, install these
   skills, and confirm it works. Use when the user pastes the Wealthink setup
   prompt, at the start of a session, when the user is new, when a Wealthink
@@ -102,7 +102,7 @@ Otherwise tell the user:
    (in Safari, first untick Settings → General → **Open "safe" files after
    downloading**, or Safari unzips it into a folder). Start a new chat, attach
    the zip and send:
-   `@plugin create Update my existing Wealthink plugin (the one created from my Wealthink custom MCP server connection) in place with the attached wealthink-plugin.zip: add all seven skills from its skills/ folder and the logos from assets/, keep the plugin's .app.json exactly as it is, and do not add the zip's mcp.json. Don't create a new plugin. Then confirm it works: use what you remember about me (the companies, sectors or themes I follow, my holdings or my work) to pick what matters most to me in Indian markets, and show me today's Wealthink news on it, citing the story IDs. If you don't know enough about me, tell me what's moving Indian markets today instead.`
+   `@plugin create Update my existing Wealthink plugin (the one created from my Wealthink custom MCP server connection) in place with the attached wealthink-plugin.zip: add all seven skills from its skills/ folder and the logos from assets/, keep the plugin's .app.json exactly as it is, and do not add the zip's mcp.json. Don't create a new plugin. Then confirm it works: use what you remember about me (the companies, sectors or themes I follow, my holdings or my work) to pick what matters most to me in Indian markets, and show me today's Wealthink events on it, citing the story IDs. If you don't know enough about me, tell me what's moving Indian markets today instead.`
 
 To update later, download the zip again and repeat step 3: the link always
 serves the newest release.
@@ -181,7 +181,7 @@ only if `meters.story_opens` has one, and the thesis-check prices
 
 ```
 Connected to Wealthink on the <plan_name> plan: the last <history_days> days of stories; thesis checks from ₹<24h price> (24h) to ₹<30d price> (30d) from your wallet.
-Today: <n> stories in the last 24 h. <Sector> had the most one-sided news (<k> stories hurt it), mostly from <driver or event>.
+Today: <n> stories in the last 24 h. <Sector> had the most one-sided events (<k> stories hurt it), mostly from <driver or event>.
 ```
 
 Take the sector line from the pulse's `sector_view`; if it is empty, say how

@@ -1,12 +1,12 @@
 # Wealthink for agents
 
-Wealthink finds risk and opportunity leads in Indian market news for a thesis,
+Wealthink finds risk and opportunity leads in Indian market events for a thesis,
 theme or strategy. State a view and its **Thesis Check** reads every story in
-the window, including value-chain news that never names your company, and
+the window, including value-chain events that never name your company, and
 returns the leads that challenge or support it, each with its evidence
 sentence and source. Save a book and the reasons you own each holding, and
 Wealthink re-checks them on a schedule. Around that sits a linked map of the
-news: stories tied to their causes and consequences, labelled with the
+events: stories tied to their causes and consequences, labelled with the
 drivers, sectors, industries and companies they move, and traced through
 their knock-on effects.
 
@@ -58,12 +58,12 @@ and every tool's parameters and returns. Real payload samples are in
 
 ## Tools used
 
-Every plan gets the same tools; the plan sets how far back the news reaches
+Every plan gets the same tools; the plan sets how far back the events reach
 and what is metered (`get_my_usage` says which).
 
 | Area | Tools |
 |---|---|
-| News map | `get_pool_pulse`, `list_pool_stories`, `list_pool_company_stories`, `list_pool_driver_moves`, `list_pool_knockons`, `get_pool_story_timeline`, `get_pool_story`, `get_pool_stories`, `get_pool_article` |
+| Event map | `get_pool_pulse`, `list_pool_stories`, `list_pool_company_stories`, `list_pool_driver_moves`, `list_pool_knockons`, `get_pool_story_timeline`, `get_pool_story`, `get_pool_stories`, `get_pool_article` |
 | Graph | `find_pool_node`, `get_pool_node`, `get_pool_graph`, `trace_pool_chain` |
 | Thesis Check | `run_pool_thesis_check`, `list_pool_thesis_checks`, `get_pool_thesis_check`, `get_pool_thesis_check_evidence` |
 | Portfolios | `resolve_holdings`, `list_portfolios`, `get_portfolio`, `create_portfolio`, `update_portfolio`, `delete_portfolio`, `restore_portfolio`, `transfer_portfolio`, `list_portfolio_holdings`, `add_portfolio_holdings`, `update_portfolio_holding`, `remove_portfolio_holding`, `restore_portfolio_holding`, `list_portfolio_changes` |

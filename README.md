@@ -2,12 +2,12 @@
 
 **Risk and opportunity leads for your thesis, from inside your AI agent.**
 
-Wealthink finds risk and opportunity leads in Indian market news for a thesis,
+Wealthink finds risk and opportunity leads in Indian market events for a thesis,
 theme or strategy. State a view and its **Thesis Check** reads every story in
-the window, including value-chain news that never names your company, and
+the window, including value-chain events that never name your company, and
 returns the leads that challenge or support it, each with its evidence and
 source. Save a book and the reasons you own each holding, and Wealthink
-re-checks them on a schedule. Underneath is a linked map of the news: stories
+re-checks them on a schedule. Underneath is a linked map of the events: stories
 tied to their causes and consequences, labelled with the drivers, sectors,
 industries and companies they move, and traced through their **knock-on
 effects**.
@@ -26,7 +26,7 @@ Gemini CLI, VS Code, ChatGPT** and any other MCP client.
 Copy this into your agent. It installs what it can and tells you the rest:
 
 ```text
-Set up Wealthink for me. Wealthink finds risk and opportunity leads in Indian market news for a thesis, theme or strategy, and is used through MCP.
+Set up Wealthink for me. Wealthink finds risk and opportunity leads in Indian market events for a thesis, theme or strategy, and is used through MCP.
 
 1. Read the setup guide and follow the steps for the agent you are:
    https://raw.githubusercontent.com/Wealthink/wealthink-plugin/main/wealthink-plugin/skills/connect/SKILL.md
@@ -44,11 +44,11 @@ should ever ask you for a password.
 
 | Ask | What you get |
 |---|---|
-| "I think rate cuts will lift NBFC margins. What could break that?" | A Thesis Check (with its window and price, after your yes): the risk leads and opportunity leads in the news, strongest first, each with its evidence sentence |
+| "I think rate cuts will lift NBFC margins. What could break that?" | A Thesis Check (with its window and price, after your yes): the risk leads and opportunity leads in the events, strongest first, each with its evidence sentence |
 | "Save my book and watch the reasons I own each name" | A portfolio with an assumption per holding, re-checked on a schedule you approve, and a weekly read of what moved |
 | "What's going on with PB Fintech?" | The company's recent stories, its industry's, and the drivers reaching it, joined into threads |
 | "How does crude oil reach IndiGo?" | The driver's moves and the chain into airlines and the company, marked as Wealthink's reasoning |
-| "What's moving Indian markets today?" | The sectors the last 24 hours of news helped or hurt, and the drivers behind it |
+| "What's moving Indian markets today?" | The sectors the last 24 hours of events helped or hurt, and the drivers behind it |
 | "Why did the RBI hold, and what came of it?" | The story's timeline: what led to it and what followed |
 | `/wealthink <anything>` | In Claude Code: routes any market question to the right skill |
 
@@ -136,7 +136,7 @@ The [setup guide](./wealthink-plugin/skills/connect/SKILL.md) has the config for
    downloading**, or you get a folder). Start a new chat, attach the zip and
    send:
    ```text
-   @plugin create Update my existing Wealthink plugin (the one created from my Wealthink custom MCP server connection) in place with the attached wealthink-plugin.zip: add all seven skills from its skills/ folder and the logos from assets/, keep the plugin's .app.json exactly as it is, and do not add the zip's mcp.json. Don't create a new plugin. Then confirm it works: use what you remember about me (the companies, sectors or themes I follow, my holdings or my work) to pick what matters most to me in Indian markets, and show me today's Wealthink news on it, citing the story IDs. If you don't know enough about me, tell me what's moving Indian markets today instead.
+   @plugin create Update my existing Wealthink plugin (the one created from my Wealthink custom MCP server connection) in place with the attached wealthink-plugin.zip: add all seven skills from its skills/ folder and the logos from assets/, keep the plugin's .app.json exactly as it is, and do not add the zip's mcp.json. Don't create a new plugin. Then confirm it works: use what you remember about me (the companies, sectors or themes I follow, my holdings or my work) to pick what matters most to me in Indian markets, and show me today's Wealthink events on it, citing the story IDs. If you don't know enough about me, tell me what's moving Indian markets today instead.
    ```
 
 ChatGPT connects to a server, with sign-in, only through a connection you add
@@ -148,7 +148,7 @@ To update, download the zip again and repeat step 3.
 
 ## Plans and cost
 
-Every plan gets the same tools. The plan sets how far back the news reaches
+Every plan gets the same tools. The plan sets how far back the events reach
 and what is metered; ask your agent ("what does my plan include?") and it
 reads it from your account.
 

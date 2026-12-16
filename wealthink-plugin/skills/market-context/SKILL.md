@@ -3,8 +3,8 @@ name: market-context
 description: >
   Explain what is happening to a company, sector, industry, macro driver,
   theme or book of holdings in Indian markets over recent days, how the
-  stories connect, and what the news map links to it, using Wealthink's
-  linked news map. Use for "what's going on with HDFC Bank", "how are rates
+  stories connect, and what the event map links to it, using Wealthink's
+  linked event map. Use for "what's going on with HDFC Bank", "how are rates
   hitting autos", "brief me on my portfolio", "what's happening in cement".
   When the user states a view, also offer a thesis check (see thesis-check).
 compatibility: Requires the Wealthink MCP server (https://api.thewealthink.com/mcp, OAuth). Uses the agent's own web search when available.
@@ -19,7 +19,7 @@ allowed-tools: mcp__plugin_wealthink_mcp__list_pool_stories mcp__plugin_wealthin
 
 Tools, the data model and how to read the map are in `wealthink-reference`.
 
-A subject is moved by three rings of news:
+A subject is moved by three rings of events:
 
 1. **Its own stories**: `list_pool_company_stories(company=<ISIN or name>)`
    for a company; `list_pool_stories(part=…)` for an industry;
@@ -52,7 +52,7 @@ direction of a driver's move when you describe its knock-on.
 - **A list the user pastes**: `resolve_holdings`, then group the matched
   names by sector and part, and pull the part, sector and driver rings once
   per group rather than once per name. Then go to company stories only for the
-  names with news. Say which holdings weren't matched (funds, unlisted).
+  names with events. Say which holdings weren't matched (funds, unlisted).
 
 ## When the user has a view
 

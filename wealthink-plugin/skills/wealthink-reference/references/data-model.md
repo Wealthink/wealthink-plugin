@@ -11,9 +11,9 @@ also keep short display times like `"07 Oct 17:57 IST"`.
 |---|---|
 | `as_of` | The newest moment the answer covers. Windows count back from here, not from now |
 | `data_from` | The oldest story Wealthink holds. A `data_note` says when a window reaches back before it |
-| `stale` / `stale_warning` | `true` when the pipeline hasn't updated for 2 hours: tell the user the news may be out of date |
+| `stale` / `stale_warning` | `true` when the pipeline hasn't updated for 2 hours: tell the user the events may be out of date |
 | `pipeline_versions` | The pipeline versions that judged these stories; rules differ between versions |
-| `about` | On map answers: a note on what the numbers are (counts of news and Wealthink's judgments, not a forecast). Not the same as a thesis check's `about`, which lists the nodes the statement was read as naming |
+| `about` | On map answers: a note on what the numbers are (counts of events and Wealthink's judgments, not a forecast). Not the same as a thesis check's `about`, which lists the nodes the statement was read as naming |
 | `hint` | Only on an empty answer: why, and what to try (a longer window, a broader filter) |
 | `count` / `showing` / `next_cursor` / `note` | Total, rows on this page, the next page, and a note when more exist |
 
@@ -159,7 +159,7 @@ a short history.
 | `articles` | Processed articles, oldest first. `article_id` opens with `get_pool_article` |
 | `citations` | Other outlets' copies, not processed. List and link them; never quote them |
 | `companies` | Each company, rolled up over the story's articles: `arrow` and `strength` as on a row; `close_call: true` means read before relying on it; `p_better` / `p_worse` are for ranking only. It can be empty even for a macro story |
-| `first_order_effects` | The drivers or industry parts the news itself moves |
+| `first_order_effects` | The drivers or industry parts the event itself moves |
 | `knock_ons` | Chains outward, shown ones first. `order` 2 = one hop and 3 = two hops; follow `from` → `to` to see the chain (rates → real estate → cement). `shown: false` (below the bar the website shows) or `link_strength: "possible"` means a weak lead |
 | `follows_from` | Earlier stories this one is a consequence of: the **why** |
 | `followed_by` | Later stories that follow from it: the **what next** |
@@ -192,11 +192,11 @@ matters.
 | `categories` | Contains `"Company"` when the article is mainly about one or a few named companies' own business |
 | `event_types` | Contains `"Results"` when the article is mainly about a company's reported results |
 | `global_moves` / `india_moves` | World prices or demand the article reports moving (`{"Global crude oil prices": "up"}`), and what that moves in India, keyed by an Indian driver (usable as `driver=`) or a business part such as `"Appliances and electronics"` (filter by its sector, which is in `sectors`) |
-| `companies[].arrow` / `strength` | Direction for the business, not the share price, and how strongly. `p`, `p_better`, `p_worse` are for ranking only, never price odds |
+| `companies[].arrow` / `strength` | Direction for the business, not the security's price, and how strongly. `p`, `p_better`, `p_worse` are for ranking only, never price odds |
 
 Use `source_type` and `surprise` to weigh the story.
 
-## `list_pool_driver_moves`: what the news is doing to macro drivers
+## `list_pool_driver_moves`: what the events are doing to macro drivers
 
 Without `driver`: per driver, `up`, `down` and `unconfirmed` story counts and
 what "up" means. With `driver`:
@@ -292,7 +292,7 @@ the plan's history were left out. It doesn't count as a story open.
 | `own` | Stories that tag this node directly |
 | `links[].says` | The link in words. "Crude oil helps Airlines" follows crude's move in these stories (here, falling crude): check the driver's direction before repeating it |
 | `links[].side` | `in`: the other node moves this one; `out`: this node moves the other |
-| `links[].meanwhile` | The other node's other news in the window; `older_in_plan` / `past_plan` count stories beyond this window |
+| `links[].meanwhile` | The other node's other events in the window; `older_in_plan` / `past_plan` count stories beyond this window |
 | `app_url` | Opens the same view in the Wealthink app: give it to the user |
 
 `trace_pool_chain` takes the same node ids, each with a window, and returns each
@@ -407,7 +407,7 @@ PMS, unlisted or unknown names) or `not_in_coverage`.
 | `last_run.band` | The server's label for the run's counts. Report the counts (`support`, `challenge`, `new_count`) rather than the label |
 | `last_run.moved_from` | The previous band when it changed |
 | `last_run.skip_reason` | Why a run didn't read anything, e.g. `no_stories` |
-| `estimate.wallet_paise_per_week_max` | The most the scheduled assumptions can charge in a week, in paise (₹1 = 100 paise) |
+| `estimate.wallet_paise_per_week_max` | The most the scheduled assumptions can charge in a week. Counted in paise: divide by 100 and tell the user in rupees (39900 is ₹399) |
 
 ## Fixed filter values
 
