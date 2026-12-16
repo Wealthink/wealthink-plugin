@@ -13,11 +13,11 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "mcp__plugin_wealthink_mcp__run_pool_thesis_check",
+        "matcher": "mcp__.*[Ww]ealthink.*__(add|update)_portfolio_assumption",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/thesis_gate.py\""
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/schedule_gate.py\""
           }
         ]
       }

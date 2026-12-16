@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "wealthink",
   "displayName": "Wealthink for agents",
-  "description": "Understand Indian markets with Wealthink, a coherence engine that links recent Indian financial news into one map: what's moving markets today, how the stories behind a company, sector, macro driver or portfolio connect, why something happened and what followed, and what supports or challenges your view. Includes the MCP connection setup guide.",
-  "version": "0.5.1",
+  "description": "Wealthink finds risk and opportunity leads in Indian market news for a thesis, theme or strategy. State a view and its Thesis Check reads every story in the window and returns the ones that challenge or support it, with evidence; save the reasons you own each holding and it re-checks them on a schedule. Also maps how stories, macro drivers, sectors, industries and companies connect. Includes the MCP connection setup guide.",
+  "version": "0.6.0",
   "author": {
     "name": "Wealthink",
     "email": "support@thewealthink.com"
@@ -13,13 +13,13 @@
   "license": "MIT",
   "keywords": [
     "finance",
-    "financial-news",
-    "market-news",
-    "market-coherence",
     "india",
     "equities",
-    "stories",
+    "market-news",
     "thesis-check",
+    "risk-monitoring",
+    "portfolio-monitoring",
+    "research",
     "mcp"
   ],
   "mcpServers": "./.mcp.json",

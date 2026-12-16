@@ -1,6 +1,6 @@
-# Wealthink news: payloads and fields
+# Wealthink: payloads and fields
 
-The samples are real responses from the core tools, trimmed (marked `…`).
+The samples are real responses, trimmed (marked `…`).
 Range bounds and research timestamps are ISO 8601 in IST
 (`"2026-10-16T22:04:50+05:30"`, sendable back as `from` / `to`); story rows
 also keep short display times like `"07 Oct 17:57 IST"`.
@@ -13,7 +13,7 @@ also keep short display times like `"07 Oct 17:57 IST"`.
 | `data_from` | The oldest story Wealthink holds. A `data_note` says when a window reaches back before it |
 | `stale` / `stale_warning` | `true` when the pipeline hasn't updated for 2 hours: tell the user the news may be out of date |
 | `pipeline_versions` | The pipeline versions that judged these stories; rules differ between versions |
-| `about` | What the numbers are: counts of news and Wealthink's judgments, not a forecast |
+| `about` | On map answers: a note on what the numbers are (counts of news and Wealthink's judgments, not a forecast). Not the same as a thesis check's `about`, which lists the nodes the statement was read as naming |
 | `hint` | Only on an empty answer: why, and what to try (a longer window, a broader filter) |
 | `count` / `showing` / `next_cursor` / `note` | Total, rows on this page, the next page, and a note when more exist |
 
@@ -81,7 +81,7 @@ a forecast or an index move**.
 
 | Field | Meaning |
 |---|---|
-| `count` / `showing` / `next_cursor` | Total matches, rows returned, and the cursor for the next page. Rows are trimmed to a response budget (about 6,000 characters), so a page holds about 9 rows whatever `limit` says; `limit` only lowers it |
+| `count` / `showing` / `next_cursor` | Total matches, rows returned, and the cursor for the next page. A page holds up to `limit` rows (default 200) and also stops at a response budget |
 | `state` | `new` (first seen), `developing` (still gaining articles), `settled` (coverage stopped) |
 | `articles` | Number of articles clustered into the story. More articles means better established |
 | `companies` | `"<name> (<direction>)"`, with `", close call"` appended when the evidence is nearly balanced. The direction is business impact, not a price call |
@@ -90,7 +90,7 @@ a forecast or an index move**.
 | `related_stories` | Count of related + follows-from + followed-by links. 0 means the story is a dead end for threading |
 | `categories` / `event_types` / `surprise` | Why the row matched an `event_type`, `category` or `surprise` filter |
 
-Filters: `sector`, `driver`, `event_type` and `category` take exact values (see
+Filters: `sector`, `part`, `driver`, `event_type` and `category` take exact values (see
 "Fixed filter values" below). `sector` also matches a story whose named
 company is in that sector.
 
@@ -257,9 +257,161 @@ joins: `follows` (an earlier cause), `followed_by` (a later consequence),
 the step before it. A `note` says when linked stories older than
 the plan's history were left out. It doesn't count as a story open.
 
+## Graph: `find_pool_node` and `get_pool_node`
+
+```json
+{"query": "Airlines",
+ "matches": [{"id": "p:aviation", "type": "part", "label": "Airlines", "sector": "Services", "stories_30d": 38}]}
+```
+
+`stories_30d` counts stories in Wealthink's whole store; the plan may open fewer
+(`get_my_usage` → `windows`).
+
+```json
+{
+  "as_of": "2026-12-16T16:29:37+05:30",
+  "app_url": "https://app.thewealthink.com/events?chain=p:aviation@24h",
+  "node": {"id": "p:aviation", "type": "part", "label": "Airlines", "sector": "Services"},
+  "window": "24h",
+  "own": {"count": 2, "top": [{"story_id": "se8c30c01ac7f743",
+          "headline": "Oil Extends Decline as Crude Flows Hold Strength in Trading Lull", "state": "developing"}, "…"]},
+  "links": [{
+    "node": {"id": "d:crude", "type": "driver", "label": "Crude oil"},
+    "says": "Crude oil helps Airlines", "side": "in", "direction": "helps", "strength": "possible",
+    "reason": "Jet fuel is an airline's largest cost and tracks crude", "stories": 2, "top": ["…"],
+    "meanwhile": {"count": 8, "top": ["…"], "older_in_plan": 8, "past_plan": 90}
+  }],
+  "neighbours": [{"id": "s:Services", "type": "sector", "label": "Services", "relation": "in sector"},
+                 {"id": "d:crude", "type": "driver", "label": "Crude oil", "relation": "← helps"}],
+  "windows": ["24h", "72h"]
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `own` | Stories that tag this node directly |
+| `links[].says` | The link in words. "Crude oil helps Airlines" follows crude's move in these stories (here, falling crude): check the driver's direction before repeating it |
+| `links[].side` | `in`: the other node moves this one; `out`: this node moves the other |
+| `links[].meanwhile` | The other node's other news in the window; `older_in_plan` / `past_plan` count stories beyond this window |
+| `app_url` | Opens the same view in the Wealthink app: give it to the user |
+
+`trace_pool_chain` takes the same node ids, each with a window, and returns each
+step's stories tagged against the first node, a story list, `next_hops` and
+`app_url`. `get_pool_graph` returns `nodes` and `edges` (`member`, `company` or
+`knockon`, with direction, strength and stories).
+
+## Thesis checks
+
+### `run_pool_thesis_check` / `get_pool_thesis_check`
+
+```json
+{
+  "check_id": "3d28506d-1e51-4508-bf9e-e82835d8bfeb",
+  "statement": "Falling Crude oil will widen marketing margins for Refining and fuel retail companies",
+  "counts": "2 challenge · 0 support", "window": "72h",
+  "stories_searched": 506, "matched": 2, "challenge": 2, "support": 0,
+  "read_as": "These are leads to investigate, not a verdict: …",
+  "by_strength": {"high": {"challenge": 0, "support": 0},
+                  "medium": {"challenge": 1, "support": 0},
+                  "low": {"challenge": 1, "support": 0}},
+  "about": ["Crude oil", "Oil, gas & fuels", "Refining and fuel retail"],
+  "drivers": [{"id": "d:crude", "name": "Crude oil", "challenge": 1, "support": 0,
+               "names": {"challenge": 1, "support": 0}, "reaches": {"challenge": 0, "support": 0}}],
+  "sectors": ["…"], "parts": ["…"], "companies": [],
+  "challenges": [{"story_id": "se74d2454d005799",
+                  "headline": "GAIL Shares Rally 43%, But JPMorgan Downgrades To Neutral On March Quarter Margin Risk",
+                  "publisher": "NDTV Profit", "match": 0.58, "strength": "medium",
+                  "evidence": "Foreign brokerage JPMorgan has downgraded GAIL (India) … flagging the risk that falling crude oil prices could reverse recent margin gains …",
+                  "more_articles": 1}],
+  "supports": [],
+  "worth_a_look (close calls leaning one way; verify before relying on them)": [
+    {"story_id": "sf9e7d4a55b02781", "lean": "challenges",
+     "headline": "Oil prices rebound from four-month lows on fear of more Houthi attack", "publisher": "Business Standard"}],
+  "charged_inr": "₹3.00", "paid_by": "wallet"
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `stories_searched` | Stories read in the window. With `company_isin`, only stories tagging that company are read, so this is much smaller |
+| `by_strength` | Leads by how directly they bear on the statement (`high`, `medium`, `low`), split into challenges and supports. Lead with this |
+| `challenge` / `support` / `counts` | Totals of stories. Several stories can report one event, so don't headline them |
+| `about` | The nodes the statement was read as naming. If the statement's subject is missing, the check wasn't anchored on it |
+| `drivers` / `sectors` / `parts` / `companies` | Per node: leads that touch it. `names` = stories naming the node; `reaches` = stories that reach it only through a knock-on |
+| `challenges` / `supports` | Risk leads and opportunity (or confirming) leads, with `evidence`, the sentence the lead rests on |
+| `worth_a_look` | Close calls leaning one way; verify before using |
+| `charged_inr` / `paid_by` | What the wallet was charged; `null` when no evidence was found (nothing charged) |
+| `read_as` | The server's reading guide for this result |
+
+A check that finds nothing comes back with `charged_inr: null`. With
+`company_isin` set on the statement above, the same window read 3 stories and
+found none.
+
+### `get_pool_thesis_check_evidence`: one lead
+
+```json
+{"story_id": "se74d2454d005799", "headline": "GAIL Shares Rally 43%, But JPMorgan Downgrades …",
+ "publisher": "NDTV Profit", "match": 0.58, "strength": "medium",
+ "evidence": "Foreign brokerage JPMorgan has downgraded GAIL (India) … falling crude oil prices could reverse recent margin gains …",
+ "stance": "challenges", "published_at": "15 Dec 08:40 IST",
+ "nodes": ["GAIL (India)", "Gas & LNG", "Oil, gas & fuels"],
+ "reasoning": "Bad news for GAIL (India) (Oil, gas & fuels).",
+ "close_call": "2 of 2 articles read leaned this way"}
+```
+
+| Field | Meaning |
+|---|---|
+| `stance` | `challenges` (a risk lead) or `supports` (an opportunity or confirming lead) |
+| `match` | The score behind `strength`; for ranking only |
+| `evidence` | The sentence the lead rests on. Judge relevance on this |
+| `reasoning` | What the story does to its nodes, not its link to the statement. That link is your reading: mark it as inference |
+| `close_call` | How many of the story's articles leaned this way |
+
+## Portfolios
+
+### `resolve_holdings`
+
+```json
+{"rows": [
+  {"name": "HDFC Bank", "status": "matched",
+   "match": {"isin": "INE040A01034", "name": "HDFC Bank Ltd.", "sector": "Financial Services"}, "candidates": []},
+  {"name": "Parag Parikh Flexi Cap Fund", "status": "no_match", "match": null, "candidates": []},
+  {"name": "Bajaj", "status": "ambiguous", "match": null,
+   "candidates": [{"isin": "INE296A01032", "name": "Bajaj Finance Ltd.", "sector": "Financial Services"}, "…"]}
+]}
+```
+
+`status` is `matched`, `ambiguous` (pick from `candidates`), `no_match` (funds,
+PMS, unlisted or unknown names) or `not_in_coverage`.
+
+### `list_portfolio_assumptions`
+
+```json
+{"assumptions": [{
+   "id": "b6a12aeaa72841f187067988716dad62", "holding_id": "6baffd20926848b2baf13c854ab11b01",
+   "text": "Government policy keeps supporting ethanol made from sugar",
+   "window": "30d", "effective_window": "30d", "price_per_run_inr": "₹20.00",
+   "every_days": 7, "schedule_status": "off", "pause_reason": null, "next_run_at": null,
+   "last_run": {"id": "f17ccb6641d24b2e884434685a0f6c44", "status": "completed",
+                "band": "no_clear_evidence", "support": 0, "challenge": 0,
+                "moved_from": null, "new_count": 0, "skip_reason": null}}],
+ "portfolio_version": 7,
+ "estimate": {"scheduled_assumptions": 0, "checks_per_week": 0, "wallet_paise_per_week_max": 0,
+              "note": "Each scheduled run is a thesis check paid from the portfolio owner's organisation wallet …"}}
+```
+
+| Field | Meaning |
+|---|---|
+| `effective_window` / `price_per_run_inr` | The window each run reads and what one run costs |
+| `schedule_status` | `active`, `paused` (see `pause_reason`) or `off` (run by hand only) |
+| `last_run.band` | The server's label for the run's counts. Report the counts (`support`, `challenge`, `new_count`) rather than the label |
+| `last_run.moved_from` | The previous band when it changed |
+| `last_run.skip_reason` | Why a run didn't read anything, e.g. `no_stories` |
+| `estimate.wallet_paise_per_week_max` | The most the scheduled assumptions can charge in a week, in paise (₹1 = 100 paise) |
+
 ## Fixed filter values
 
-`sector`, `driver`, `event_type` and `category` take these exact values (each
+`sector`, `part`, `driver`, `event_type` and `category` take these exact values (each
 tool's parameters list them too). Anything else is refused with the allowed
 list, so never pass a fragment.
 
@@ -269,6 +421,15 @@ list, so never pass a fragment.
   Information Technology · Media Entertainment & Publication · Metals &
   Mining · Oil Gas & Consumable Fuels · Power · Realty · Services ·
   Telecommunication · Textiles
+- **Parts**: Banks · NBFCs and lenders · Insurers · Capital-market firms ·
+  Engineering and equipment · Defence makers · Pharma · Hospitals and
+  diagnostics · Vehicle makers · Auto components · Tyres · Retail and
+  e-commerce · Hotels and travel · FMCG · IT services · Chemicals ·
+  Fertilisers · Steel · Aluminium, copper and zinc · Iron-ore miners · Power
+  generation · Oil and gas producers · Refining and fuel retail · Gas
+  distribution · Coal mining · Appliances and electronics · Paints ·
+  Jewellery · Airlines · Logistics, shipping and ports · Construction and
+  infrastructure · Cement · Real estate · Telecom · Textiles · Media
 - **Drivers**: Interest rates and RBI policy · The rupee · Crude oil ·
   Natural gas and LNG · Coal · Global metal prices · Gold and silver · Farm
   output and the monsoon · Trade barriers and tariffs · Government capital
@@ -278,4 +439,5 @@ list, so never pass a fragment.
   Policy decision · Pricing · Data release
 - **Categories**: Company · Policy · Regulation · Macro · Commodity · Market
 - **Windows**: 24h · 72h · 7d · 30d · 90d · 1y, as far as the plan reaches
-  (`get_my_usage` → `windows`)
+  (`get_my_usage` → `windows`). Thesis checks take 24h · 72h · 7d · 30d
+  (`check_windows`)

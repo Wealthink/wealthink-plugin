@@ -26,6 +26,9 @@ get a change only once a release is published.
   `interface` equals `plugin.json`'s `extensions.com.openai.interface`),
   `.claude-plugin/marketplace.json` and each skill's `metadata.version`. CI
   fails if any one differs.
+- **Never edit `wealthink-plugin/agent-instructions.md` by hand.** It is
+  built from the skills by `.github/scripts/build_agent_instructions.py`; run
+  it after changing a skill. CI fails if the file is out of date.
 - **A new plugin file goes in the `AGENTS.md` file list,** with its raw URL.
   CI fails if a file under `skills/` is missing from the list, and the zip is
   built from that list only.
@@ -49,6 +52,7 @@ get a change only once a release is published.
 1. On a branch, make the change and bump the version (semver) in every copy.
 2. Run the checks:
    ```bash
+   python3 .github/scripts/build_agent_instructions.py
    python3 .github/scripts/check_manifests.py
    python3 wealthink-plugin/hooks/tests/test_hooks.py
    python3 .github/scripts/package_plugin.py dist/wealthink-plugin.zip

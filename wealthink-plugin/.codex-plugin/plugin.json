@@ -1,7 +1,7 @@
 {
   "name": "wealthink",
-  "version": "0.5.1",
-  "description": "Understand Indian markets with Wealthink, a coherence engine that links recent Indian financial news into one map: what's moving markets today, how the stories behind a company, sector, macro driver or portfolio connect, why something happened and what followed, and what supports or challenges your view.",
+  "version": "0.6.0",
+  "description": "Wealthink finds risk and opportunity leads in Indian market news for a thesis, theme or strategy. State a view and its Thesis Check reads every story in the window and returns the ones that challenge or support it, with evidence; save the reasons you own each holding and it re-checks them on a schedule. Also maps how stories, macro drivers, sectors, industries and companies connect.",
   "author": {
     "name": "Wealthink",
     "email": "support@thewealthink.com",
@@ -12,17 +12,21 @@
   "license": "MIT",
   "keywords": [
     "finance",
-    "market-news",
     "india",
     "equities",
+    "market-news",
+    "thesis-check",
+    "risk-monitoring",
+    "portfolio-monitoring",
+    "research",
     "mcp"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Wealthink for agents",
-    "shortDescription": "Indian market news, connected",
-    "longDescription": "Wealthink links recent Indian financial news into connected stories, tagged with the sectors, macro drivers and companies they move and the knock-on effects they carry. Ask what's moving markets today, what's going on with a company or sector, or whether the news backs your view, and get a cited answer.",
+    "shortDescription": "Risk and opportunity leads for your thesis",
+    "longDescription": "Wealthink finds risk and opportunity leads in Indian market news for a thesis, theme or strategy. State a view and Thesis Check reads every story in the window, including value-chain news that never names your company, and returns the leads that challenge or support it, each with its evidence sentence and source. Save a book and the reasons you own each holding, and Wealthink re-checks them on a schedule. Built for research analysts and fund managers.",
     "developerName": "Wealthink",
     "logo": "./assets/logo.png",
     "logoDark": "./assets/logo-dark.png",
@@ -32,9 +36,9 @@
     "category": "Finance",
     "capabilities": [],
     "defaultPrompt": [
-      "What's moving Indian markets today?",
-      "What's going on with HDFC Bank?",
-      "How is crude oil hitting other sectors?"
+      "I think falling crude will lift airline margins. What could break that?",
+      "Watch my holdings and the reasons I own them",
+      "What's moving Indian markets today?"
     ],
     "websiteURL": "https://www.thewealthink.com/",
     "supportURL": "https://github.com/Wealthink/wealthink-plugin/issues",
