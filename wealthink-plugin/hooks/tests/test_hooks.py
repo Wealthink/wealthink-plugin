@@ -136,10 +136,23 @@ def _():
     assert "plan default" in out["permissionDecisionReason"], out
 
 
+@case("update_pause_with_changes_still_asks")
+def _():
+    out = run("schedule_gate.py", {"tool_name": UPDATE, "tool_input": {
+        "schedule_status": "paused", "every_days": 1, "window": "30d"}})
+    assert out["permissionDecision"] == "ask", out
+    reason = out["permissionDecisionReason"]
+    for needle in ("every day", "30d", "stays paused"):
+        assert needle in reason, (needle, reason)
+    out = run("schedule_gate.py", {"tool_name": UPDATE, "tool_input": {
+        "schedule_status": "off", "window": "30d"}})
+    assert out["permissionDecision"] == "ask", out
+    assert "30d" in out["permissionDecisionReason"] and "stays off" in out["permissionDecisionReason"], out
+
+
 @case("update_pause_or_reword_is_silent")
 def _():
     for tool_input in ({"schedule_status": "paused"}, {"schedule_status": "off"},
-                       {"schedule_status": "off", "window": "30d"},
                        {"text": "New wording"}, {"auto_window": False}):
         assert run("schedule_gate.py", {"tool_name": UPDATE, "tool_input": tool_input}) == {}, tool_input
 

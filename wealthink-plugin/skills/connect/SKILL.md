@@ -102,7 +102,7 @@ Otherwise tell the user:
    (in Safari, first untick Settings → General → **Open "safe" files after
    downloading**, or Safari unzips it into a folder). Start a new chat, attach
    the zip and send:
-   `@plugin create Update my existing Wealthink plugin (the one created from my Wealthink custom MCP server connection) in place with the attached wealthink-plugin.zip: add all seven skills from its skills/ folder and the logos from assets/, keep the plugin's .app.json exactly as it is, and do not add the zip's mcp.json. Don't create a new plugin. Then confirm it works: use what you remember about me (the companies, sectors or themes I follow, my holdings or my work) to pick what matters most to me in Indian markets, and show me today's Wealthink events on it, citing the story IDs. If you don't know enough about me, tell me what's moving Indian markets today instead.`
+   `@plugin create Update my existing Wealthink plugin (the one created from my Wealthink custom MCP server connection) in place with the attached wealthink-plugin.zip: add all seven skills from its skills/ folder and the logos from assets/, remove the old coherence-engine skill if the plugin has it (wealthink-reference replaces it), keep the plugin's .app.json exactly as it is, and do not add the zip's mcp.json. Don't create a new plugin. Then confirm it works: use what you remember about me (the companies, sectors or themes I follow, my holdings or my work) to pick what matters most to me in Indian markets, and show me today's Wealthink events on it, citing the story IDs. If you don't know enough about me, tell me what's moving Indian markets today instead.`
 
 To update later, download the zip again and repeat step 3: the link always
 serves the newest release.
@@ -159,6 +159,19 @@ signs in when the client asks.
 
 Use the name `wealthink` for the server wherever you choose one, so tool
 names stay predictable (`mcp__wealthink__get_pool_story`).
+
+### Updating from 0.5.x
+
+The `coherence-engine` skill was renamed `wealthink-reference` in 0.6.0, and
+installing skills doesn't remove old ones. After updating, remove the old
+skill so its out-of-date rules can't load:
+
+- `npx skills` installs: `npx skills remove coherence-engine -g -y`.
+- Hand-copied skills: delete the `coherence-engine` folder from the agent's
+  skills folder.
+- ChatGPT: the update prompt in step 3 removes it.
+- Claude Code, Claude.ai, Desktop, Cowork: updating the plugin replaces the
+  skills; nothing to do.
 
 ## 2. Sign in
 

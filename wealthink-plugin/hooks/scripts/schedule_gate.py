@@ -15,8 +15,9 @@ Decision rule:
 - update_portfolio_assumption: ask when it turns a schedule on
   (`schedule_status` "active"), changes the cadence (`every_days`) or changes
   the window each run reads (`window`, `auto_window`), since that changes the
-  price of every run; silent when it only pauses or stops a schedule, or
-  rewords it.
+  price of every run. A call that also pauses or stops the schedule still asks
+  when it changes cadence or window, so the change can't slip in unseen.
+  Silent only when it just pauses, stops or rewords.
 - Unreadable input or another tool: silent, never blocking; the client's own
   permission prompt still applies.
 """
@@ -62,30 +63,37 @@ def main() -> None:
         text = shown(tool_input.get("text"))
         subject = f'the assumption "{text}"' if text else "an assumption this hook could not read"
         action = f"This schedules {subject} to run {cadence(every)}"
+        suffix = ""
     elif tool_name.endswith("__update_portfolio_assumption"):
         status = tool_input.get("schedule_status")
-        if status in ("paused", "off"):
-            return
         new_window = isinstance(window, str) and bool(window)
         auto = tool_input.get("auto_window") is True
-        if status != "active" and every is None and not new_window and not auto:
-            return
-        if every is not None:
-            action = f"This sets an assumption to run {cadence(every)}"
-        elif status == "active":
+        if every is None and not new_window and not auto:
+            if status != "active":
+                return
             action = "This turns on an assumption's schedule"
-        elif auto:
+        elif every is not None:
+            action = f"This sets an assumption to run {cadence(every)}"
+            if auto and not new_window:
+                action += ", with its window reset to the plan default"
+        elif auto and not new_window:
             action = ("This resets an assumption's window to the plan default, "
                       "which changes the price of each run")
         else:
             action = (f"This sets an assumption's runs to read the last {window} "
                       "of events, which changes the price of each run")
             window = None  # already named in the action
+        if status in ("paused", "off"):
+            stays = "paused" if status == "paused" else "off"
+            suffix = f" (the schedule stays {stays} for now; this applies when it next runs)"
+        else:
+            suffix = ""
     else:
         return
 
     if isinstance(window, str) and window:
         action += f", reading the last {window} of events each time"
+    action += suffix
 
     reason = (
         f"{action}. Each run is a Wealthink thesis check paid from your "

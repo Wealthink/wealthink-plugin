@@ -86,7 +86,8 @@ markets today.
 
 To update an installed plugin, fetch the latest release zip and update the
 existing plugin in place rather than creating a second one, keeping its
-`.app.json`. The version is `version` in `plugin.json`.
+`.app.json`. Remove any skill the zip no longer has: `coherence-engine` was
+renamed `wealthink-reference` in 0.6.0, so delete the old one. The version is `version` in `plugin.json`.
 
 ## Changing this repo
 
