@@ -95,9 +95,10 @@ not that none are left.
 4. **Totals count stories, not events.** Several stories can report one event.
    Group them, count the event once, and say "n reports". Don't headline the
    raw `challenge` / `support` totals or the `counts` string.
-5. **Read each lead's `evidence` sentence.** A story that looks unrelated is
-   usually an indirect hit: present it as one and say the link isn't shown,
-   don't drop it or move it to the other side.
+5. **Read each lead's `evidence` sentence.** Don't drop a lead because its
+   strength is low: it is usually an indirect hit. If a lead's evidence reads
+   the opposite way to its side, keep it there and offer to report it
+   (`submit_feedback`).
 6. **`reasoning`** says what the story does to its nodes, not its link to the
    statement. The link is your reading: mark it as your inference.
 7. **`names` and `reaches`** per node: `names` counts stories that name the
@@ -116,13 +117,14 @@ indirect leads.
 ## Presenting it
 
 - If the result says it's shown as a Wealthink card, don't restate it: add a
-  sentence or two, and flag a missed subject.
+  sentence or two, and flag a missed subject. If the user says they see no
+  card, present it in full.
 - Otherwise lead with what was read (stories, window, scope) and `by_strength`.
 - Then the challenging stories and the supporting stories, each grouped by
   event: up to 3 a side, indirect ones included, and offer the rest. Give
   publisher, `[headline](url)` or the evidence sentence, and strength as
   Direct, Clear or Indirect (high, medium, low).
-- Say what was charged (`charged_inr`; nothing when `null`).
+- Card or not: say what was charged (`charged_inr`; nothing when `null`).
 - Never call the view right or wrong, and never say the events lean for or
   against it. A stored check doesn't change; a different wording is a new
   check.

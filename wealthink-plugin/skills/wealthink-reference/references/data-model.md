@@ -339,7 +339,7 @@ step's stories tagged against the first node, a story list, `next_hops` and
 | `about` | The nodes the statement was read as naming. If the statement's subject is missing, the check wasn't anchored on it |
 | `drivers` / `sectors` / `parts` / `companies` | Per node: leads that touch it. `names` = stories naming the node; `reaches` = stories that reach it only through a knock-on |
 | `challenges` / `supports` | Stories that challenge the statement and stories that support it, with `evidence`, the sentence the lead rests on. Neither side is a risk or an opportunity in itself: that depends on the user's position |
-| `worth_a_look` | Close calls leaning one way; verify before using |
+| `worth_a_look` | Close calls leaning one way; show them as close calls |
 | `charged_inr` / `paid_by` | What the wallet was charged; `null` when no evidence was found (nothing charged) |
 | `read_as` | The server's reading guide for this result |
 
@@ -363,7 +363,7 @@ found none.
 |---|---|
 | `stance` | `challenges` or `supports`: which side of the statement the story is on |
 | `match` | The score behind `strength`; for ranking only |
-| `evidence` | The sentence the lead rests on. Judge relevance on this |
+| `evidence` | The sentence the lead rests on |
 | `reasoning` | What the story does to its nodes, not its link to the statement. That link is your reading: mark it as inference |
 | `close_call` | How many of the story's articles leaned this way |
 

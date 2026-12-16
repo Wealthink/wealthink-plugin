@@ -97,8 +97,8 @@ assumption is free.
 - A skipped run (`skip_reason`, e.g. `no_stories`) read nothing and charged
   nothing: say so.
 - For the evidence behind a run, `get_assumption_run`; read it as in
-  `thesis-check` (judge each lead on its evidence sentence, group stories of
-  one event, mark your own inference).
+  `thesis-check` (keep low-strength leads, group stories of one event, mark
+  your own inference).
 
 ## Versions
 
