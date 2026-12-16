@@ -6,17 +6,22 @@ Run:  python3 hooks/tests/test_hooks.py
 Stdlib only, no test framework — these run anywhere python3 does, including the
 CI job in .github/workflows/validate.yml.
 
-The thesis gate must `ask` for every readable call — a thesis check can spend a
-weekly check, so no input shape may slip through as an allow — and stay silent
-(never block) on input it cannot parse.
+The schedule gate must `ask` before any call that starts or changes a paid
+schedule (no such input may slip through as an allow), stay silent for calls
+that start nothing, and never block on input it cannot parse. The matcher in
+hooks.json must catch the tools under any Wealthink connector name.
 """
 import json
 import pathlib
+import re
 import subprocess
 import sys
 
-SCRIPTS = pathlib.Path(__file__).resolve().parent.parent / "scripts"
-TOOL = "mcp__plugin_wealthink_mcp__run_pool_thesis_check"
+HOOKS = pathlib.Path(__file__).resolve().parent.parent
+SCRIPTS = HOOKS / "scripts"
+PREFIX = "mcp__plugin_wealthink_mcp__"
+ADD = PREFIX + "add_portfolio_assumption"
+UPDATE = PREFIX + "update_portfolio_assumption"
 
 
 def run(script: str, event) -> dict:
@@ -47,50 +52,134 @@ def case(name):
     return register
 
 
-@case("thesis_asks_and_shows_statement")
+@case("add_asks_and_shows_assumption")
 def _():
-    out = run("thesis_gate.py", {
-        "tool_name": TOOL,
-        "tool_input": {"statement": "Cement demand improves on infra spending"},
+    out = run("schedule_gate.py", {
+        "tool_name": ADD,
+        "tool_input": {"text": "Cement demand improves on infra spending", "window": "7d", "every_days": 7},
     })
     assert out["permissionDecision"] == "ask", out
-    assert "Cement demand improves" in out["permissionDecisionReason"], out
-    assert "weekly" in out["permissionDecisionReason"], out
+    reason = out["permissionDecisionReason"]
+    for needle in ("Cement demand improves", "every 7 days", "7d", "wallet"):
+        assert needle in reason, (needle, reason)
 
 
-@case("thesis_with_isin_still_asks")
+@case("add_defaults_to_weekly")
 def _():
-    out = run("thesis_gate.py", {
-        "tool_name": TOOL,
-        "tool_input": {"statement": "Margins recover", "company_isin": "INE002A01018"},
-    })
+    out = run("schedule_gate.py", {"tool_name": ADD, "tool_input": {"text": "Margins recover"}})
     assert out["permissionDecision"] == "ask", out
+    assert "every 7 days" in out["permissionDecisionReason"], out
 
 
-@case("thesis_long_statement_is_truncated")
+@case("add_unscheduled_is_silent")
 def _():
-    out = run("thesis_gate.py", {"tool_name": TOOL, "tool_input": {"statement": "x" * 500}})
+    assert run("schedule_gate.py", {
+        "tool_name": ADD, "tool_input": {"text": "Margins recover", "scheduled": False},
+    }) == {}
+
+
+@case("add_long_text_is_truncated")
+def _():
+    out = run("schedule_gate.py", {"tool_name": ADD, "tool_input": {"text": "x" * 500}})
     assert out["permissionDecision"] == "ask", out
     assert "x" * 201 not in out["permissionDecisionReason"], out
     assert "…" in out["permissionDecisionReason"], out
 
 
-@case("thesis_missing_statement_asks")
+@case("add_missing_text_asks")
 def _():
-    out = run("thesis_gate.py", {"tool_name": TOOL, "tool_input": {}})
+    out = run("schedule_gate.py", {"tool_name": ADD, "tool_input": {}})
     assert out["permissionDecision"] == "ask", out
     assert "could not read" in out["permissionDecisionReason"], out
 
 
-@case("thesis_non_dict_input_asks")
+@case("add_non_dict_input_asks")
 def _():
-    out = run("thesis_gate.py", {"tool_name": TOOL, "tool_input": ["not", "a", "dict"]})
+    out = run("schedule_gate.py", {"tool_name": ADD, "tool_input": ["not", "a", "dict"]})
     assert out["permissionDecision"] == "ask", out
 
 
-@case("thesis_malformed_event_is_silent")
+@case("add_other_connector_name_asks")
 def _():
-    assert run("thesis_gate.py", "{not json") == {}
+    for name in ("mcp__wealthink__add_portfolio_assumption",
+                 "mcp__claude_ai_Thewealthink_MCP__add_portfolio_assumption"):
+        out = run("schedule_gate.py", {"tool_name": name, "tool_input": {"text": "Margins recover"}})
+        assert out["permissionDecision"] == "ask", (name, out)
+
+
+@case("update_resume_asks")
+def _():
+    out = run("schedule_gate.py", {"tool_name": UPDATE, "tool_input": {"schedule_status": "active"}})
+    assert out["permissionDecision"] == "ask", out
+
+
+@case("update_cadence_asks")
+def _():
+    out = run("schedule_gate.py", {"tool_name": UPDATE, "tool_input": {"every_days": 1, "window": "24h"}})
+    assert out["permissionDecision"] == "ask", out
+    assert "every day" in out["permissionDecisionReason"], out
+
+
+@case("update_window_change_asks")
+def _():
+    out = run("schedule_gate.py", {"tool_name": UPDATE, "tool_input": {"window": "30d"}})
+    assert out["permissionDecision"] == "ask", out
+    reason = out["permissionDecisionReason"]
+    assert "30d" in reason and "price" in reason, reason
+    assert reason.count("30d") == 1, reason
+
+
+@case("update_auto_window_asks")
+def _():
+    out = run("schedule_gate.py", {"tool_name": UPDATE, "tool_input": {"auto_window": True}})
+    assert out["permissionDecision"] == "ask", out
+    assert "plan default" in out["permissionDecisionReason"], out
+
+
+@case("update_pause_with_changes_still_asks")
+def _():
+    out = run("schedule_gate.py", {"tool_name": UPDATE, "tool_input": {
+        "schedule_status": "paused", "every_days": 1, "window": "30d"}})
+    assert out["permissionDecision"] == "ask", out
+    reason = out["permissionDecisionReason"]
+    for needle in ("every day", "30d", "stays paused"):
+        assert needle in reason, (needle, reason)
+    out = run("schedule_gate.py", {"tool_name": UPDATE, "tool_input": {
+        "schedule_status": "off", "window": "30d"}})
+    assert out["permissionDecision"] == "ask", out
+    assert "30d" in out["permissionDecisionReason"] and "stays off" in out["permissionDecisionReason"], out
+
+
+@case("update_pause_or_reword_is_silent")
+def _():
+    for tool_input in ({"schedule_status": "paused"}, {"schedule_status": "off"},
+                       {"text": "New wording"}, {"auto_window": False}):
+        assert run("schedule_gate.py", {"tool_name": UPDATE, "tool_input": tool_input}) == {}, tool_input
+
+
+@case("thesis_check_is_not_gated")
+def _():
+    assert run("schedule_gate.py", {
+        "tool_name": PREFIX + "run_pool_thesis_check", "tool_input": {"statement": "x"},
+    }) == {}
+
+
+@case("malformed_event_is_silent")
+def _():
+    assert run("schedule_gate.py", "{not json") == {}
+    assert run("schedule_gate.py", "[1, 2]") == {}
+
+
+@case("matcher_catches_any_wealthink_connector")
+def _():
+    hooks = json.loads((HOOKS / "hooks.json").read_text())
+    matcher = hooks["hooks"]["PreToolUse"][0]["matcher"]
+    for name in (ADD, UPDATE, "mcp__wealthink__add_portfolio_assumption",
+                 "mcp__claude_ai_Thewealthink_MCP__update_portfolio_assumption"):
+        assert re.fullmatch(matcher, name), (matcher, name)
+    for name in (PREFIX + "run_pool_thesis_check", PREFIX + "list_portfolio_assumptions",
+                 PREFIX + "delete_portfolio_assumption", "mcp__other__add_portfolio_assumption"):
+        assert not re.fullmatch(matcher, name), (matcher, name)
 
 
 @case("session_start_injects_context")
@@ -98,8 +187,11 @@ def _():
     out = run("session_start.py", {})
     assert out["hookEventName"] == "SessionStart", out
     ctx = out["additionalContext"]
-    for needle in ("plugin:wealthink:mcp", "market-context", "story opens", "run_pool_thesis_check"):
+    for needle in ("plugin:wealthink:mcp", "thesis-check", "portfolio-monitor", "market-context",
+                   "check_prices", "wallet", "run_pool_thesis_check"):
         assert needle in ctx, (needle, ctx)
+    for stale in ("weekly", "Starter", "coherence", "Pro and above"):
+        assert stale not in ctx, (stale, ctx)
 
 
 def main() -> int:

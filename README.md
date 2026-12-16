@@ -1,16 +1,20 @@
 # Wealthink for agents
 
-**Understand Indian markets from inside your AI agent.**
+**Risk and opportunity leads for your thesis, from inside your AI agent.**
 
-Wealthink is a **coherence engine** for Indian markets. It reads recent
-financial news and links it into one map: each story is tied to its causes and
-consequences, labelled with the companies, sectors and macro drivers it moves,
-and traced to its **knock-on effects** on other industries.
+Wealthink finds risk and opportunity leads in Indian market events for a thesis,
+theme or strategy. State a view and its **Thesis Check** reads every story in
+the window, including value-chain events that never name your company, and
+returns the leads that challenge or support it, each with its evidence and
+source. Save a book and the reasons you own each holding, and Wealthink
+re-checks them on a schedule. Underneath is a linked map of the events: stories
+tied to their causes and consequences, labelled with the drivers, sectors,
+industries and companies they move, and traced through their **knock-on
+effects**.
 
-This repo connects that map to your agent over [MCP](https://modelcontextprotocol.io)
-and ships the skills that teach the agent to use it well. Ask a market
-question and get a connected, cited answer: what is happening, why, how it
-reaches you, and what supports or challenges your view.
+This repo connects Wealthink to your agent over [MCP](https://modelcontextprotocol.io)
+and ships the skills that teach the agent to read the results well. Built for
+research analysts and fund managers.
 
 Works with **Claude Code, Claude.ai, Claude Desktop, Cowork, Codex, Cursor,
 Gemini CLI, VS Code, ChatGPT** and any other MCP client.
@@ -22,7 +26,7 @@ Gemini CLI, VS Code, ChatGPT** and any other MCP client.
 Copy this into your agent. It installs what it can and tells you the rest:
 
 ```text
-Set up Wealthink for me. Wealthink links Indian market news into connected stories and is used through MCP.
+Set up Wealthink for me. Wealthink finds risk and opportunity leads in Indian market events for a thesis, theme or strategy, and is used through MCP.
 
 1. Read the setup guide and follow the steps for the agent you are:
    https://raw.githubusercontent.com/Wealthink/wealthink-plugin/main/wealthink-plugin/skills/connect/SKILL.md
@@ -40,17 +44,17 @@ should ever ask you for a password.
 
 | Ask | What you get |
 |---|---|
-| "What's moving Indian markets today?" | The sectors the last 24 hours of news helped or hurt, the macro drivers behind it, and the stories still developing |
-| "What's going on with PB Fintech?" | The company's recent stories, how they connect, and whether the news is good or bad for the business |
-| "How is crude oil hitting other sectors?" | The driver's moves and the knock-on chain into other industries, marked as Wealthink's reasoning |
-| "Why did the RBI hold, and what came of it?" | The story's timeline: the earlier stories that led to it and what followed |
-| "Does the news back my view on cement?" | The stories that support and the ones that challenge it |
-| "Run a thesis check on: rate cuts will lift NBFC margins" | Wealthink's Thesis Check scores the statement against the news (Starter) |
+| "I think rate cuts will lift NBFC margins. What could break that?" | A Thesis Check (with its window and price, after your yes): the events that challenge and support it, strongest first, each with its evidence sentence |
+| "Save my book and watch the reasons I own each name" | A portfolio with an assumption per holding, re-checked on a schedule you approve, and a weekly read of what moved |
+| "What's going on with PB Fintech?" | The company's recent stories, its industry's, and the drivers reaching it, joined into threads |
+| "How does crude oil reach IndiGo?" | The driver's moves and the chain into airlines and the company, marked as Wealthink's reasoning |
+| "What's moving Indian markets today?" | The sectors the last 24 hours of events helped or hurt, and the drivers behind it |
+| "Why did the RBI hold, and what came of it?" | The story's timeline: what led to it and what followed |
 | `/wealthink <anything>` | In Claude Code: routes any market question to the right skill |
 
-Every claim cites the story it came from, so you can open the source. Company
-arrows describe the effect on the business, not a price call. Nothing here is
-investment advice.
+Every claim cites the story it came from, so you can open the source. A thesis
+check returns leads to investigate, not a verdict. Company arrows describe the
+effect on the business, not a price call. Nothing here is investment advice.
 
 ## How it works
 
@@ -59,16 +63,18 @@ flowchart LR
     A[You] --> B[Your agent]
     B -- skills: how to read the map --> B
     B -- MCP, OAuth --> C[Wealthink MCP server]
-    C --> D[Coherence engine<br/>stories · links · knock-ons]
+    C --> D[Wealthink<br/>thesis checks · stories · links · knock-ons]
     B -. fills gaps .-> E[Agent's own web search]
 ```
 
-- **The MCP server** (`https://api.thewealthink.com/mcp`) serves your plan's
-  tools: the market pulse, story lists by sector, driver or company,
-  knock-ons, story timelines, articles, and Thesis Check.
-- **The skills** teach the agent what each tool returns, to list before
-  opening, to follow story links, to keep Wealthink's reasoning apart from
-  what articles say, and to cite every story.
+- **The MCP server** (`https://api.thewealthink.com/mcp`) serves the tools:
+  Thesis Check, portfolios and scheduled assumptions, the market pulse, story
+  lists by sector, industry, driver or company, knock-ons, the graph, story
+  timelines and articles.
+- **The skills** teach the agent when to offer a check and what it costs, how
+  to read a result (what was searched, the strongest leads, which are noise),
+  to keep Wealthink's reasoning apart from what articles say, and to cite
+  every story.
 
 ## Install by hand
 
@@ -84,7 +90,7 @@ Restart Claude Code (`claude --continue` keeps your conversation), run `/mcp`,
 choose **`plugin:wealthink:mcp`**, then **Authenticate**.
 
 This brings the MCP server, all the skills, the `/wealthink` command and a
-hook that asks before every Thesis Check.
+hook that asks before scheduling paid portfolio checks.
 
 To update: `claude plugin marketplace update wealthink`, then
 `claude plugin update wealthink@wealthink`.
@@ -105,6 +111,11 @@ Install the skills (open [Agent Skills](https://agentskills.io) format):
 ```bash
 npx skills add Wealthink/wealthink-plugin
 ```
+
+Updating from 0.5.x? The `coherence-engine` skill is now `wealthink-reference`,
+and adding skills doesn't remove old ones, so remove it:
+`npx skills remove coherence-engine -g -y` (or delete its folder from your
+agent's skills folder).
 
 Then add the MCP server, named `wealthink`. For example, Codex:
 
@@ -130,7 +141,7 @@ The [setup guide](./wealthink-plugin/skills/connect/SKILL.md) has the config for
    downloading**, or you get a folder). Start a new chat, attach the zip and
    send:
    ```text
-   @plugin create Update my existing Wealthink plugin (the one created from my Wealthink custom MCP server connection) in place with the attached wealthink-plugin.zip: add all six skills from its skills/ folder and the logos from assets/, keep the plugin's .app.json exactly as it is, and do not add the zip's mcp.json. Don't create a new plugin. Then confirm it works: use what you remember about me (the companies, sectors or themes I follow, my holdings or my work) to pick what matters most to me in Indian markets, and show me today's Wealthink news on it, citing the story IDs. If you don't know enough about me, tell me what's moving Indian markets today instead.
+   @plugin create Update my existing Wealthink plugin (the one created from my Wealthink custom MCP server connection) in place with the attached wealthink-plugin.zip: add all seven skills from its skills/ folder and the logos from assets/, remove the old coherence-engine skill if the plugin has it (wealthink-reference replaces it), keep the plugin's .app.json exactly as it is, and do not add the zip's mcp.json. Don't create a new plugin. Then confirm it works: use what you remember about me (the companies, sectors or themes I follow, my holdings or my work) to pick what matters most to me in Indian markets, and show me today's Wealthink events on it, citing the story IDs. If you don't know enough about me, tell me what's moving Indian markets today instead.
    ```
 
 ChatGPT connects to a server, with sign-in, only through a connection you add
@@ -140,21 +151,17 @@ To update, download the zip again and repeat step 3.
 
 </details>
 
-## Plans
+## Plans and cost
 
-| | Free | Starter |
-|---|---|---|
-| News history | Last 3 days | Last 30 days |
-| Story opens | 100 a day | Unlimited |
-| Pulse, stories, knock-ons, timelines | ✓ | ✓ |
-| Thesis Check | — | 40 a week |
+Every plan gets the same tools. The plan sets how far back the events reach
+and what is metered; ask your agent ("what does my plan include?") and it
+reads it from your account.
 
-This plugin is built for **Free and Starter**. On **Pro and above**, use the
-Wealthink desktop app, which ships its own plugin for research modules and
-reports. See [pricing](https://www.thewealthink.com/pricing).
-
-If you ask for more than your plan includes, the agent tells you once, in
-plain words, which plan has it, and answers from what you have.
+Thesis checks are paid from your organisation's wallet on every plan, at the
+window's price, and only when a check finds evidence. The agent tells you the
+window and price before running one. Top up at
+[app.thewealthink.com/settings/billing](https://app.thewealthink.com/settings/billing);
+see [pricing](https://www.thewealthink.com/pricing).
 
 ## What's in this repo
 
@@ -170,16 +177,17 @@ wealthink-plugin/                 the plugin
 ├── mcp.json                      the Wealthink MCP server, for ChatGPT / Codex
 ├── .mcp.json                     the Wealthink MCP server, for Claude
 ├── assets/                       the Wealthink logo
-├── agent-instructions.md         a system prompt for agents without skills (e.g. a custom GPT)
+├── agent-instructions.md         a system prompt for agents without skills, built from the skills
 ├── skills/
 │   ├── connect/                  setup guide for every agent (the prompt above reads it)
-│   ├── coherence-engine/         what Wealthink is, the data model, every tool
 │   ├── market-pulse/             what's moving today
-│   ├── market-context/           a company, sector, driver or portfolio, and your view
+│   ├── market-context/           a company, sector, industry, driver or book
+│   ├── portfolio-monitor/        save a book; scheduled checks on why you own each name
+│   ├── thesis-check/             events that challenge or support a view
 │   ├── trace-story/              one story's causes, consequences and reach
-│   └── thesis-check/             Thesis Check (Starter)
+│   └── wealthink-reference/      what Wealthink is, the data model, every tool
 ├── commands/wealthink.md         /wealthink <question>
-└── hooks/                        session reminder; asks before each Thesis Check
+└── hooks/                        session reminder; asks before scheduling paid checks
 ```
 
 More detail on the skills, tools and limits:

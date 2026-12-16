@@ -1,8 +1,9 @@
 ---
 name: connect
 description: >
-  Set up and verify the connection to Wealthink's market coherence engine from any
-  AI agent: add the Wealthink MCP server, sign in with OAuth, install these
+  Set up and verify the connection to Wealthink, which finds risk and
+  opportunity leads in Indian market events for a thesis, theme or strategy, from
+  any AI agent: add the Wealthink MCP server, sign in with OAuth, install these
   skills, and confirm it works. Use when the user pastes the Wealthink setup
   prompt, at the start of a session, when the user is new, when a Wealthink
   tool reports "not connected" / "not authenticated" / 401, or when the user
@@ -12,8 +13,8 @@ compatibility: Any MCP-capable agent with remote (streamable HTTP) MCP and OAuth
 license: MIT
 metadata:
   author: wealthink
-  version: "0.5.1"
-allowed-tools: mcp__plugin_wealthink_mcp__get_pool_pulse mcp__plugin_wealthink_mcp__get_my_usage
+  version: "0.6.0"
+allowed-tools: mcp__plugin_wealthink_mcp__get_pool_pulse mcp__plugin_wealthink_mcp__get_my_usage mcp__plugin_wealthink_mcp__get_connection_status
 ---
 
 # Connect to Wealthink
@@ -24,7 +25,7 @@ allowed-tools: mcp__plugin_wealthink_mcp__get_pool_pulse mcp__plugin_wealthink_m
 | Transport | Streamable HTTP |
 | Auth | OAuth 2.0 in the browser (dynamic client registration). No API key, no password |
 | Skills | `https://github.com/Wealthink/wealthink-plugin` (open Agent Skills format) |
-| Plans | Free and Starter. Pro and above use the Wealthink desktop app, which has its own plugin |
+| Plans | Every plan uses the same tools; `get_my_usage` says what the user's plan reads and what a thesis check costs |
 
 **Never ask the user for an email, password or token,** and never put one in a
 config file. The client opens a browser for sign-in and consent, then stores
@@ -45,8 +46,8 @@ short numbered list, the steps only they can do (restarting, clicking
 
 ### Claude Code
 
-Install the plugin. It brings the MCP server, the skills and a hook that asks
-before every Thesis Check. If you have a shell tool, run:
+Install the plugin. It brings the MCP server, the skills, the `/wealthink`
+command and a hook that asks before scheduling paid portfolio checks. If you have a shell tool, run:
 
 ```bash
 claude plugin marketplace add Wealthink/wealthink-plugin
@@ -101,7 +102,7 @@ Otherwise tell the user:
    (in Safari, first untick Settings → General → **Open "safe" files after
    downloading**, or Safari unzips it into a folder). Start a new chat, attach
    the zip and send:
-   `@plugin create Update my existing Wealthink plugin (the one created from my Wealthink custom MCP server connection) in place with the attached wealthink-plugin.zip: add all six skills from its skills/ folder and the logos from assets/, keep the plugin's .app.json exactly as it is, and do not add the zip's mcp.json. Don't create a new plugin. Then confirm it works: use what you remember about me (the companies, sectors or themes I follow, my holdings or my work) to pick what matters most to me in Indian markets, and show me today's Wealthink news on it, citing the story IDs. If you don't know enough about me, tell me what's moving Indian markets today instead.`
+   `@plugin create Update my existing Wealthink plugin (the one created from my Wealthink custom MCP server connection) in place with the attached wealthink-plugin.zip: add all seven skills from its skills/ folder and the logos from assets/, remove the old coherence-engine skill if the plugin has it (wealthink-reference replaces it), keep the plugin's .app.json exactly as it is, and do not add the zip's mcp.json. Don't create a new plugin. Then confirm it works: use what you remember about me (the companies, sectors or themes I follow, my holdings or my work) to pick what matters most to me in Indian markets, and show me today's Wealthink events on it, citing the story IDs. If you don't know enough about me, tell me what's moving Indian markets today instead.`
 
 To update later, download the zip again and repeat step 3: the link always
 serves the newest release.
@@ -159,6 +160,19 @@ signs in when the client asks.
 Use the name `wealthink` for the server wherever you choose one, so tool
 names stay predictable (`mcp__wealthink__get_pool_story`).
 
+### Updating from 0.5.x
+
+The `coherence-engine` skill was renamed `wealthink-reference` in 0.6.0, and
+installing skills doesn't remove old ones. After updating, remove the old
+skill so its out-of-date rules can't load:
+
+- `npx skills` installs: `npx skills remove coherence-engine -g -y`.
+- Hand-copied skills: delete the `coherence-engine` folder from the agent's
+  skills folder.
+- ChatGPT: the update prompt in step 3 removes it.
+- Claude Code, Claude.ai, Desktop, Cowork: updating the plugin replaces the
+  skills; nothing to do.
+
 ## 2. Sign in
 
 The client opens a Wealthink page in the browser. A new user can sign up there
@@ -173,21 +187,24 @@ says they're done (in Claude Code, after the restart).
 ## 4. Verify
 
 Call `get_my_usage`, then `get_pool_pulse`. Tell the user, in two lines, what
-is live, calling the plan by `plan_name` (never `plan`):
+is live, calling the plan by `plan_name` (never `plan`). Build the first line
+from `get_my_usage`: the reading history (`history_days`), the story-open limit
+only if `meters.story_opens` has one, and the thesis-check prices
+(`check_prices`, before GST, paid from the wallet). For example:
 
 ```
-Connected to Wealthink on the Free plan: the last 3 days of stories, 100 story opens a day.
-Today: 220 stories in the last 24 h. Financial Services had the most one-sided news (5 stories hurt it), mostly from RBI rate news.
+Connected to Wealthink on the <plan_name> plan: the last <history_days> days of stories; thesis checks from ₹<24h price> (24h) to ₹<30d price> (30d) from your wallet.
+Today: <n> stories in the last 24 h. <Sector> had the most one-sided events (<k> stories hurt it), mostly from <driver or event>.
 ```
 
 Take the sector line from the pulse's `sector_view`; if it is empty, say how
 many stories landed and skip the sector. Then offer the starting points:
 
+- "I think <view>: what could break it?": `thesis-check`
+- "Watch my holdings and the reasons I own them": `portfolio-monitor`
+- "What's going on with <company / sector / driver / my book>?": `market-context`
 - "What's moving the market today?": `market-pulse`
-- "What's going on with <company / sector / driver>?" or "Does the news back
-  my view on …?": `market-context`
 - "Why did <headline> happen, and what came of it?": `trace-story`
-- On Starter: "Run a thesis check on …": `thesis-check`
 
 ## Troubleshooting
 
@@ -199,12 +216,13 @@ many stories landed and skip the sector. Then offer the starting points:
   should show `wealthink@wealthink` as enabled.
 - **Tools missing from the session**: the client may load tools on demand;
   look them up by name (e.g. `get_pool_story`).
+- **A tool you expect is missing, or a result says the tool list is out of
+  date**: call `get_connection_status` and give the user its `refresh_steps`.
 - **402 `PLAN_REQUIRED`**: not a connection problem. The plan doesn't include
-  that window or tool; the message names the plan that does. Relay it once.
-- **429 `PLAN_LIMIT_REACHED`**: a daily or weekly limit is used up until
-  `resets_at`. Don't retry before then.
-- **403 `DESKTOP_APP_ONLY`**: that tool builds research modules in the
-  Wealthink desktop app. Use the news tools instead.
-- **Many module, template or report tools listed**: the account is on Pro or
-  above, where the same server also serves the desktop app. Ignore those tools
-  here; the desktop app is the better home for that plan.
+  that window; the message names the plan that does. Relay it once.
+- **402 `WALLET_INSUFFICIENT`**: a thesis check needs a wallet top-up at
+  https://app.thewealthink.com/settings/billing. Nothing was charged.
+- **429 `PLAN_LIMIT_REACHED`**: a daily limit is used up until `resets_at`.
+  Don't retry before then.
+- **Tools the skills don't name**: ignore them; the skills use only the tools
+  `wealthink-reference` lists.

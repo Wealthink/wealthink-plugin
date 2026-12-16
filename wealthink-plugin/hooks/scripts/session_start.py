@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Wealthink session reminder — SessionStart backstop.
+"""Wealthink session reminder: SessionStart backstop.
 
-Injects a short, non-blocking reminder at session start: how to sign in, which
-connector tools this plugin uses (the same server also serves the desktop app's
-module/report tools, which should be ignored here), and the two quota rules.
-It only injects context — it never blocks a tool call.
+Injects a short, non-blocking reminder at session start: how to sign in, what
+Wealthink is for, which skill to use, and the cost rules for thesis checks and
+scheduled assumptions. It only injects context; it never blocks a tool call.
 """
 import json
 
@@ -14,14 +13,19 @@ def main() -> None:
         "Wealthink reminder: the Wealthink connector (plugin:wealthink:mcp) needs "
         'OAuth. If a Wealthink tool reports "not connected" / 401, use the connect '
         "skill (/mcp → plugin:wealthink:mcp → Authenticate); never ask for an email "
-        "or password. Wealthink is a coherence engine for Indian markets: for any "
-        "market question, use the market-context skill (coherence-engine has the "
-        "data model and tool reference). If the connector also lists module / "
-        "template / report / data-source tools (Pro and above), ignore them. "
-        "Opening a story (get_pool_story) can use one of the user's daily story "
-        "opens, so list first and open sparingly. run_pool_thesis_check is on "
-        "Starter and above and can use one of the user's weekly checks: confirm "
-        "before running it."
+        "or password. Wealthink finds risk and opportunity leads in Indian market "
+        "events for a thesis, theme or strategy. When the user states a view, use the "
+        "thesis-check skill: offer a check with its window and price "
+        "(get_my_usage → check_prices), and confirm before the first "
+        "run_pool_thesis_check of the conversation; it is paid from the "
+        "organisation's wallet. For holdings and the reasons for owning them, use "
+        "portfolio-monitor; schedules are paid per run. For other market questions, "
+        "use market-context (wealthink-reference has the tools). Read plan limits "
+        "from get_my_usage; where story opens are limited, list first and open "
+        "only what you will quote. Describe the plan only by its windows, limits "
+        "and check prices: never mention the research workspace, desktop app or "
+        "research runs, even if get_my_usage lists them, and name another plan "
+        "only if the user asks about upgrading."
     )
 
     print(

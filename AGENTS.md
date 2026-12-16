@@ -22,13 +22,14 @@ tag (`.../tree/<ref>`), put that ref in place of `main` in every URL below.
 | `mcp.json` | https://raw.githubusercontent.com/Wealthink/wealthink-plugin/main/wealthink-plugin/mcp.json |
 | `assets/logo-dark.png` | https://raw.githubusercontent.com/Wealthink/wealthink-plugin/main/wealthink-plugin/assets/logo-dark.png |
 | `assets/logo.png` | https://raw.githubusercontent.com/Wealthink/wealthink-plugin/main/wealthink-plugin/assets/logo.png |
-| `skills/coherence-engine/SKILL.md` | https://raw.githubusercontent.com/Wealthink/wealthink-plugin/main/wealthink-plugin/skills/coherence-engine/SKILL.md |
-| `skills/coherence-engine/references/data-model.md` | https://raw.githubusercontent.com/Wealthink/wealthink-plugin/main/wealthink-plugin/skills/coherence-engine/references/data-model.md |
 | `skills/connect/SKILL.md` | https://raw.githubusercontent.com/Wealthink/wealthink-plugin/main/wealthink-plugin/skills/connect/SKILL.md |
 | `skills/market-context/SKILL.md` | https://raw.githubusercontent.com/Wealthink/wealthink-plugin/main/wealthink-plugin/skills/market-context/SKILL.md |
 | `skills/market-pulse/SKILL.md` | https://raw.githubusercontent.com/Wealthink/wealthink-plugin/main/wealthink-plugin/skills/market-pulse/SKILL.md |
+| `skills/portfolio-monitor/SKILL.md` | https://raw.githubusercontent.com/Wealthink/wealthink-plugin/main/wealthink-plugin/skills/portfolio-monitor/SKILL.md |
 | `skills/thesis-check/SKILL.md` | https://raw.githubusercontent.com/Wealthink/wealthink-plugin/main/wealthink-plugin/skills/thesis-check/SKILL.md |
 | `skills/trace-story/SKILL.md` | https://raw.githubusercontent.com/Wealthink/wealthink-plugin/main/wealthink-plugin/skills/trace-story/SKILL.md |
+| `skills/wealthink-reference/SKILL.md` | https://raw.githubusercontent.com/Wealthink/wealthink-plugin/main/wealthink-plugin/skills/wealthink-reference/SKILL.md |
+| `skills/wealthink-reference/references/data-model.md` | https://raw.githubusercontent.com/Wealthink/wealthink-plugin/main/wealthink-plugin/skills/wealthink-reference/references/data-model.md |
 <!-- plugin-files:end -->
 
 Copy the files byte for byte. Don't rewrite, summarise or merge the skills:
@@ -85,7 +86,8 @@ markets today.
 
 To update an installed plugin, fetch the latest release zip and update the
 existing plugin in place rather than creating a second one, keeping its
-`.app.json`. The version is `version` in `plugin.json`.
+`.app.json`. Remove any skill the zip no longer has: `coherence-engine` was
+renamed `wealthink-reference` in 0.6.0, so delete the old one. The version is `version` in `plugin.json`.
 
 ## Changing this repo
 

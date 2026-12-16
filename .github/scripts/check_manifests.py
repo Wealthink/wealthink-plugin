@@ -8,9 +8,11 @@ Run:  python3 .github/scripts/check_manifests.py
    hand-maintained copies of one number, and `plugin.json` wins at install time —
    so a mismatch silently ships a version the marketplace doesn't advertise.
 3. The marketplace entry's `source` actually points at the plugin directory.
-4. Every hook matcher and every skill/agent tool grant uses the tool prefix the
-   bundled connector actually produces, derived from plugin name + server key.
-   Rename either one without sweeping the repo and the gates stop firing.
+4. Every skill/agent tool grant uses the tool prefix the bundled connector
+   actually produces, derived from plugin name + server key, and the hook
+   matchers (written to catch any Wealthink connector name) still catch the
+   gated tools under that prefix. Rename either one without sweeping the repo
+   and the gates stop firing.
 5. The portable manifest (plugin.json, OpenAI's Agent Plugins format) and its
    marketplace
    (.agents/plugins/marketplace.json) agree with the Claude manifest on name
@@ -26,10 +28,13 @@ Run:  python3 .github/scripts/check_manifests.py
 9. The portable mcp.json and Claude's .mcp.json point at the same server URL.
    They are two hand-kept copies, so an endpoint change in one would ship a
    package pointing somewhere else.
+10. agent-instructions.md is what build_agent_instructions.py makes from the
+    skills, so the prompt for agents without skills can't drift from them.
 """
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -96,6 +101,15 @@ if plugin and mcp:
                 f"produces {expected!r} (plugin name {plugin['name']!r} + server "
                 f"key {servers[0]!r})"
             )
+        hooks = load(ROOT / "wealthink-plugin" / "hooks" / "hooks.json")
+        gated = ("add_portfolio_assumption", "update_portfolio_assumption")
+        matchers = [
+            entry.get("matcher", "")
+            for entry in ((hooks or {}).get("hooks") or {}).get("PreToolUse", [])
+        ]
+        for tool in gated:
+            if not any(re.fullmatch(m, expected + tool) for m in matchers):
+                errors.append(f"no PreToolUse matcher in hooks.json catches {expected + tool}")
 
 if plugin and codex_plugin:
     for field in ("name", "version"):
@@ -222,10 +236,19 @@ if jsonschema:
             path = "/".join(str(p) for p in err.absolute_path) or "(root)"
             errors.append(f"wealthink-plugin/{name}.json {path}: {err.message}")
 
+built = subprocess.run(
+    [sys.executable, str(ROOT / ".github" / "scripts" / "build_agent_instructions.py"), "--check"],
+    capture_output=True,
+    text=True,
+    check=False,
+)
+if built.returncode != 0:
+    errors.append(built.stdout.strip().removeprefix("FAIL  ") or built.stderr.strip())
+
 if errors:
     for err in errors:
         print(f"FAIL  {err}")
     sys.exit(1)
 
 schemas = "portable manifests match their schemas" if jsonschema else "schemas NOT checked"
-print(f"ok    manifests parse, versions agree, tool prefix is consistent, server URLs agree, AGENTS.md file list is complete, skill versions agree; {schemas}")
+print(f"ok    manifests parse, versions agree, tool prefix is consistent, server URLs agree, AGENTS.md file list is complete, skill versions agree, hook matchers catch the gated tools, agent-instructions.md is current; {schemas}")
