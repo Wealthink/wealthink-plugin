@@ -12,7 +12,7 @@ compatibility: Requires the Wealthink MCP server (https://api.thewealthink.com/m
 license: MIT
 metadata:
   author: wealthink
-  version: "0.6.0"
+  version: "0.7.0"
 allowed-tools: mcp__plugin_wealthink_mcp__list_pool_thesis_checks mcp__plugin_wealthink_mcp__get_pool_thesis_check mcp__plugin_wealthink_mcp__get_pool_thesis_check_evidence mcp__plugin_wealthink_mcp__get_my_usage mcp__plugin_wealthink_mcp__list_pool_driver_moves mcp__plugin_wealthink_mcp__list_pool_stories
 ---
 
