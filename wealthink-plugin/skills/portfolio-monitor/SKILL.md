@@ -3,7 +3,8 @@ name: portfolio-monitor
 description: >
   Save a book of securities in Wealthink with the reasons for owning each
   (assumptions), and have Wealthink re-check those reasons against Indian
-  market events on a schedule, surfacing new risk and opportunity leads. Use for
+  market events on a schedule, surfacing new stories that challenge or
+  support them. Use for
   "track my portfolio", "add this holding", "watch my thesis on X", "what am I
   counting on for X", "which of my assumptions changed", or when the user
   shares a list of securities. Scheduled runs are paid from the wallet.
@@ -19,8 +20,8 @@ allowed-tools: mcp__plugin_wealthink_mcp__resolve_holdings mcp__plugin_wealthink
 
 A **portfolio** is a named book of securities. An **assumption** is a thesis
 check saved on a holding (what the user counts on for it) and run on a
-schedule. Each run reads the events in its window and reports new risk and
-opportunity leads. Read `thesis-check` for how to write a statement and how to
+schedule. Each run reads the events in its window and reports new stories
+that challenge or support it. Read `thesis-check` for how to write a statement and how to
 read a result; an assumption follows the same rules.
 
 ## The flow
@@ -85,13 +86,14 @@ assumption is free.
 
 ## Reading runs
 
-- Report each run as counts: risk leads, opportunity leads, how many of them
-  are new since the last run (`new_count`; the rest were seen before), and
+- Report each run as counts: challenging stories, supporting stories, how
+  many of them are new since the last run (`new_count`; the rest were seen before), and
   whether it moved (`moved_from`). Don't repeat the `band` label as a
   conclusion. If a run's evidence lists stories for only one side, say the
   other side's leads came as a count only.
 - Weekly read across a book: first the assumptions whose latest run moved,
-  then those with new risk leads, then the rest as one line of counts.
+  then those with new challenging stories, then the rest as one line of
+  counts.
 - A skipped run (`skip_reason`, e.g. `no_stories`) read nothing and charged
   nothing: say so.
 - For the evidence behind a run, `get_assumption_run`; read it as in

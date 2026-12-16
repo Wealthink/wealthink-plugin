@@ -2,8 +2,8 @@
 name: wealthink
 description: >
   Ask Wealthink anything about Indian markets in plain language: what could
-  break or back your thesis, the risk and opportunity leads for a view, theme
-  or holding, what's moving today, or what's going on with a company, sector,
+  break or back your thesis, the events that challenge or support a view,
+  theme or holding, what's moving today, or what's going on with a company, sector,
   driver or book.
 ---
 

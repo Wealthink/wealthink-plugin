@@ -44,7 +44,7 @@ should ever ask you for a password.
 
 | Ask | What you get |
 |---|---|
-| "I think rate cuts will lift NBFC margins. What could break that?" | A Thesis Check (with its window and price, after your yes): the risk leads and opportunity leads in the events, strongest first, each with its evidence sentence |
+| "I think rate cuts will lift NBFC margins. What could break that?" | A Thesis Check (with its window and price, after your yes): the events that challenge and support it, strongest first, each with its evidence sentence |
 | "Save my book and watch the reasons I own each name" | A portfolio with an assumption per holding, re-checked on a schedule you approve, and a weekly read of what moved |
 | "What's going on with PB Fintech?" | The company's recent stories, its industry's, and the drivers reaching it, joined into threads |
 | "How does crude oil reach IndiGo?" | The driver's moves and the chain into airlines and the company, marked as Wealthink's reasoning |
@@ -178,7 +178,7 @@ wealthink-plugin/                 the plugin
 │   ├── market-pulse/             what's moving today
 │   ├── market-context/           a company, sector, industry, driver or book
 │   ├── portfolio-monitor/        save a book; scheduled checks on why you own each name
-│   ├── thesis-check/             risk and opportunity leads for a view
+│   ├── thesis-check/             events that challenge or support a view
 │   ├── trace-story/              one story's causes, consequences and reach
 │   └── wealthink-reference/      what Wealthink is, the data model, every tool
 ├── commands/wealthink.md         /wealthink <question>

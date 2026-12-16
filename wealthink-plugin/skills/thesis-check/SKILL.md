@@ -20,8 +20,13 @@ allowed-tools: mcp__plugin_wealthink_mcp__list_pool_thesis_checks mcp__plugin_we
 
 The core of Wealthink. The user states a view; the check reads every story in
 the window and keeps those that bear on that one statement, even indirectly.
-The result is **leads to investigate, not a verdict**: challenges are risk
-leads, supports are opportunity or confirming leads.
+The result is **leads to investigate, not a verdict**: stories that
+**challenge** the statement and stories that **support** it. Neither side is
+a risk or an opportunity in itself: that depends on the user's position. A
+challenge can be a risk to a security they hold, or an opportunity if they are
+short or weighing an entry. Call them challenging and supporting stories.
+Only when the user has told you their position, say what a story may mean for
+it, and mark that as your reading.
 
 Tools and the data model: `wealthink-reference`; payload sample in its
 `references/data-model.md`.
@@ -113,8 +118,9 @@ indirect leads.
 ## Presenting it
 
 - Lead with what was read (stories, window, scope) and `by_strength`.
-- Then the risk leads and the opportunity leads, each grouped by event, with
-  publisher, `[headline](url)` or the evidence sentence, and `story_id`.
+- Then the challenging stories and the supporting stories, each grouped by
+  event, with publisher, `[headline](url)` or the evidence sentence, and
+  `story_id`.
 - Say what was charged (`charged_inr`; nothing when `null`).
 - Never call the view right or wrong, and never say the events lean for or
   against it. A stored check doesn't change; a different wording is a new

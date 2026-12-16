@@ -108,6 +108,6 @@ wealthink-plugin/
     ├── market-pulse/
     ├── portfolio-monitor/    # save a book, schedule assumption checks, read runs
     ├── trace-story/
-    ├── thesis-check/         # the core: risk and opportunity leads for a view
+    ├── thesis-check/         # the core: events that challenge or support a view
     └── wealthink-reference/  # what Wealthink is, data model, tool reference (+ references/data-model.md)
 ```

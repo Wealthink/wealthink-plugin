@@ -26,8 +26,9 @@ theme or strategy. Two parts:
   and companies they move, and traced through knock-on effects. Use it for
   "what is happening and why".
 - **The thesis check**: the user states a view; Wealthink reads every story in
-  a window and returns the ones that bear on it, as risk leads and opportunity
-  leads with evidence. Saved on a holding and run on a schedule, it is
+  a window and returns the ones that bear on it: stories that challenge it
+  and stories that support it, with evidence. Whether a story is a risk or an
+  opportunity depends on the user's position, not on its side. Saved on a holding and run on a schedule, it is
   portfolio monitoring. This is the core product: see `thesis-check` and
   `portfolio-monitor`.
 

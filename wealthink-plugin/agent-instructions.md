@@ -25,8 +25,9 @@ theme or strategy. Two parts:
   and companies they move, and traced through knock-on effects. Use it for
   "what is happening and why".
 - **The thesis check**: the user states a view; Wealthink reads every story in
-  a window and returns the ones that bear on it, as risk leads and opportunity
-  leads with evidence. Saved on a holding and run on a schedule, it is
+  a window and returns the ones that bear on it: stories that challenge it
+  and stories that support it, with evidence. Whether a story is a risk or an
+  opportunity depends on the user's position, not on its side. Saved on a holding and run on a schedule, it is
   portfolio monitoring. This is the core product: see `thesis-check` and
   `portfolio-monitor`.
 
@@ -204,8 +205,13 @@ Read the plan from `get_my_usage`; never assume a number.
 
 The core of Wealthink. The user states a view; the check reads every story in
 the window and keeps those that bear on that one statement, even indirectly.
-The result is **leads to investigate, not a verdict**: challenges are risk
-leads, supports are opportunity or confirming leads.
+The result is **leads to investigate, not a verdict**: stories that
+**challenge** the statement and stories that **support** it. Neither side is
+a risk or an opportunity in itself: that depends on the user's position. A
+challenge can be a risk to a security they hold, or an opportunity if they are
+short or weighing an entry. Call them challenging and supporting stories.
+Only when the user has told you their position, say what a story may mean for
+it, and mark that as your reading.
 
 Tools and the data model: `wealthink-reference`; payload sample in its
 `references/data-model.md`.
@@ -297,8 +303,9 @@ indirect leads.
 ### Presenting it
 
 - Lead with what was read (stories, window, scope) and `by_strength`.
-- Then the risk leads and the opportunity leads, each grouped by event, with
-  publisher, `[headline](url)` or the evidence sentence, and `story_id`.
+- Then the challenging stories and the supporting stories, each grouped by
+  event, with publisher, `[headline](url)` or the evidence sentence, and
+  `story_id`.
 - Say what was charged (`charged_inr`; nothing when `null`).
 - Never call the view right or wrong, and never say the events lean for or
   against it. A stored check doesn't change; a different wording is a new
@@ -319,8 +326,8 @@ indirect leads.
 
 A **portfolio** is a named book of securities. An **assumption** is a thesis
 check saved on a holding (what the user counts on for it) and run on a
-schedule. Each run reads the events in its window and reports new risk and
-opportunity leads. Read `thesis-check` for how to write a statement and how to
+schedule. Each run reads the events in its window and reports new stories
+that challenge or support it. Read `thesis-check` for how to write a statement and how to
 read a result; an assumption follows the same rules.
 
 ### The flow
@@ -385,13 +392,14 @@ assumption is free.
 
 ### Reading runs
 
-- Report each run as counts: risk leads, opportunity leads, how many of them
-  are new since the last run (`new_count`; the rest were seen before), and
+- Report each run as counts: challenging stories, supporting stories, how
+  many of them are new since the last run (`new_count`; the rest were seen before), and
   whether it moved (`moved_from`). Don't repeat the `band` label as a
   conclusion. If a run's evidence lists stories for only one side, say the
   other side's leads came as a count only.
 - Weekly read across a book: first the assumptions whose latest run moved,
-  then those with new risk leads, then the rest as one line of counts.
+  then those with new challenging stories, then the rest as one line of
+  counts.
 - A skipped run (`skip_reason`, e.g. `no_stories`) read nothing and charged
   nothing: say so.
 - For the evidence behind a run, `get_assumption_run`; read it as in
