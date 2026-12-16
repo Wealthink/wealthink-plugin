@@ -6,8 +6,9 @@ description: >
   market events on a schedule, surfacing new stories that challenge or
   support them. Use for
   "track my portfolio", "add this holding", "watch my thesis on X", "what am I
-  counting on for X", "which of my assumptions changed", or when the user
-  shares a list of securities. Scheduled runs are paid from the wallet.
+  counting on for X", "which of my assumptions changed", "how are my
+  assumptions doing", "list my portfolios", or when the user shares a list of
+  securities. Also use to read a portfolio's assumptions and their runs. Scheduled runs are paid from the wallet.
 compatibility: Requires the Wealthink MCP server (https://api.thewealthink.com/mcp, OAuth).
 license: MIT
 metadata:
