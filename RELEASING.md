@@ -40,12 +40,15 @@ get a change only once a release is published.
   https://developers.openai.com/plugins/build/plugins.
 - **Claude-only features stay out of the ChatGPT package.** Hooks, commands
   and anything that relies on `${CLAUDE_PLUGIN_ROOT}` or
-  `mcp__plugin_wealthink_mcp__` tool names work only in Claude Code.
+  `mcp__plugin_wealthink_Wealthink__` tool names work only in Claude Code.
 - **Release only from `main`.** The `release` workflow refuses a tag whose
   commit isn't on `main`, and a ruleset lets only admins create, move or
   delete `v*` tags.
-- **Don't rename the MCP server key `mcp` or the plugin name `wealthink`.**
-  Claude's tool names are built from both, and the hooks match on them.
+- **Don't rename the MCP server key `Wealthink` or the plugin name `wealthink`.**
+  Claude's tool names are built from both, and the hooks match on them. The
+  key is also the connector's name in claude.ai's plugin list (it was `mcp`
+  until 0.7.1, which showed there as "mcp"). Renaming it makes every user
+  sign in to the connector again.
 
 ## Steps
 

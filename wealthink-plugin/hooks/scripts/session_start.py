@@ -10,9 +10,9 @@ import json
 
 def main() -> None:
     context = (
-        "Wealthink reminder: the Wealthink connector (plugin:wealthink:mcp) needs "
+        "Wealthink reminder: the Wealthink connector (plugin:wealthink:Wealthink) needs "
         'OAuth. If a Wealthink tool reports "not connected" / 401, use the connect '
-        "skill (/mcp → plugin:wealthink:mcp → Authenticate); never ask for an email "
+        "skill (/mcp → plugin:wealthink:Wealthink → Authenticate); never ask for an email "
         "or password. Wealthink finds risk and opportunity leads in Indian market "
         "events for a thesis, theme or strategy. When the user states a view, use the "
         "thesis-check skill: offer a check with its window and price "

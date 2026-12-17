@@ -3,7 +3,7 @@
   "name": "wealthink",
   "displayName": "Wealthink for agents",
   "description": "Wealthink finds risk and opportunity leads in Indian market events for a thesis, theme or strategy. State a view and its Thesis Check reads every story in the window and returns the ones that challenge or support it, with evidence; save the reasons you own each holding and it re-checks them on a schedule. Also maps how stories, macro drivers, sectors, industries and companies connect. Includes the MCP connection setup guide.",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "author": {
     "name": "Wealthink",
     "email": "support@thewealthink.com"
