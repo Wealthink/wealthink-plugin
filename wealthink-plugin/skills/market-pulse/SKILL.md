@@ -9,7 +9,7 @@ compatibility: Requires the Wealthink MCP server (https://api.thewealthink.com/m
 license: MIT
 metadata:
   author: wealthink
-  version: "0.6.0"
+  version: "0.7.0"
 allowed-tools: mcp__plugin_wealthink_mcp__get_pool_pulse mcp__plugin_wealthink_mcp__list_pool_stories mcp__plugin_wealthink_mcp__list_pool_driver_moves mcp__plugin_wealthink_mcp__get_pool_story mcp__plugin_wealthink_mcp__get_pool_stories mcp__plugin_wealthink_mcp__get_pool_article mcp__plugin_wealthink_mcp__get_pool_node mcp__plugin_wealthink_mcp__get_my_usage
 ---
 
@@ -30,8 +30,8 @@ of the stories behind the biggest counts (`get_pool_stories` takes up to 10
 ids) for the headlines and evidence. `get_pool_node` on a driver (`d:crude`)
 shows everything it reached today without opening stories.
 
-Present counts as counts of stories, not market moves, and cite the story ids
-you lean on. If the pulse says `stale: true`, say the events may be out of date.
+Present counts as counts of stories, not market moves, and cite the stories
+you lean on by headline. If the pulse says `stale: true`, say the events may be out of date.
 If the user wants index or price moves and you have web search, look them up
 and label them as from the web. Close with what's still developing. If the user
 has stated a view on something in the brief, offer a thesis check on it in

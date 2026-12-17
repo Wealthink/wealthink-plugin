@@ -10,7 +10,7 @@ compatibility: Requires the Wealthink MCP server (https://api.thewealthink.com/m
 license: MIT
 metadata:
   author: wealthink
-  version: "0.6.0"
+  version: "0.7.0"
 allowed-tools: mcp__plugin_wealthink_mcp__get_pool_story_timeline mcp__plugin_wealthink_mcp__get_pool_story mcp__plugin_wealthink_mcp__get_pool_stories mcp__plugin_wealthink_mcp__get_pool_article mcp__plugin_wealthink_mcp__list_pool_stories mcp__plugin_wealthink_mcp__list_pool_company_stories mcp__plugin_wealthink_mcp__list_pool_knockons mcp__plugin_wealthink_mcp__find_pool_node mcp__plugin_wealthink_mcp__get_pool_node mcp__plugin_wealthink_mcp__trace_pool_chain mcp__plugin_wealthink_mcp__list_pool_driver_moves
 ---
 
@@ -36,7 +36,7 @@ industry to one company is your inference, so say so. Their "helps" / "hurts"
 follows the driver's move: check its direction (`list_pool_driver_moves`)
 and state it.
 
-Present it as a short timeline or chain, each step with its `story_id` and how
+Present it as a short timeline or chain, each step with its headline and how
 it joins (`follows` / `followed_by` / `related`, or the knock-on's reason),
 then the reach, then what's still open. Give `app_url` when you walked the
 graph. A `note` saying linked stories were left out means they are older than

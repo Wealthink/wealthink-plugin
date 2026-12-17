@@ -6,13 +6,14 @@ description: >
   market events on a schedule, surfacing new stories that challenge or
   support them. Use for
   "track my portfolio", "add this holding", "watch my thesis on X", "what am I
-  counting on for X", "which of my assumptions changed", or when the user
-  shares a list of securities. Scheduled runs are paid from the wallet.
+  counting on for X", "which of my assumptions changed", "how are my
+  assumptions doing", "list my portfolios", or when the user shares a list of
+  securities. Also use to read a portfolio's assumptions and their runs. Scheduled runs are paid from the wallet.
 compatibility: Requires the Wealthink MCP server (https://api.thewealthink.com/mcp, OAuth).
 license: MIT
 metadata:
   author: wealthink
-  version: "0.6.0"
+  version: "0.7.0"
 allowed-tools: mcp__plugin_wealthink_mcp__resolve_holdings mcp__plugin_wealthink_mcp__list_portfolios mcp__plugin_wealthink_mcp__get_portfolio mcp__plugin_wealthink_mcp__list_portfolio_holdings mcp__plugin_wealthink_mcp__list_portfolio_changes mcp__plugin_wealthink_mcp__list_portfolio_assumptions mcp__plugin_wealthink_mcp__list_assumption_runs mcp__plugin_wealthink_mcp__get_assumption_run mcp__plugin_wealthink_mcp__get_my_usage
 ---
 
@@ -24,26 +25,6 @@ schedule. Each run reads the events in its window and reports new stories
 that challenge or support it. Read `thesis-check` for how to write a statement and how to
 read a result; an assumption follows the same rules.
 
-## The flow
-
-1. **`resolve_holdings`** (free, saves nothing): match the user's names or
-   ISINs to covered companies.
-2. **`create_portfolio`**: a name, unique among the user's portfolios;
-   private unless the user asks to share it with their organisation.
-3. **`add_portfolio_holdings`**: names, with ISINs where known, optional
-   `weight_pct`, `quantity` and `label` (to keep two lots of one company
-   apart). All are added or none.
-4. **Settle what didn't match**:
-   - `ambiguous`: ask the user, or settle with
-     `update_portfolio_holding(isin=…)`.
-   - `no_match` (mutual funds, PMS, unlisted or unknown names): keep it with
-     `not_covered=true` and say it won't be matched to a company. If the user
-     wants it watched, save the reason as an assumption on it (below).
-5. **`add_portfolio_assumption`** on each holding the user wants watched.
-6. **Read results**: `list_portfolio_assumptions` (each with its schedule and
-   latest run), `list_assumption_runs` (one assumption's history),
-   `get_assumption_run` (one run's evidence).
-
 ## Assumptions
 
 - **What to write**: one claim per assumption, as an expectation, naming the
@@ -54,9 +35,6 @@ read a result; an assumption follows the same rules.
 - **A theme with no single holding** (or a fund's thesis): add a holding named
   after the theme, mark it `not_covered`, and save the assumption on it. On a
   company's holding, the check is about that company.
-- **Limits**: 5 assumptions per holding, 50 scheduled per portfolio. Advice
-  or an open question is refused with 422 `ASSUMPTION_REFUSED`; offer the
-  reword in `details.reword`.
 
 ## Cost and schedule
 
@@ -97,8 +75,8 @@ assumption is free.
 - A skipped run (`skip_reason`, e.g. `no_stories`) read nothing and charged
   nothing: say so.
 - For the evidence behind a run, `get_assumption_run`; read it as in
-  `thesis-check` (judge each lead on its evidence sentence, group stories of
-  one event, mark your own inference).
+  `thesis-check` (keep low-strength leads, group stories of one event, mark
+  your own inference).
 
 ## Versions
 
@@ -120,9 +98,7 @@ resuming paid runs, changing the window or cadence of a scheduled assumption
 (it changes the price of every run), and every `run_portfolio_assumption`:
 each run by hand is a paid check, so name the assumption, its window and its
 price and wait for a yes. Never re-run assumptions to refresh a read: report
-their latest runs instead. Removed holdings and deleted portfolios can be restored
-(`restore_portfolio_holding`, `restore_portfolio`); their paused schedules
-stay paused until resumed with `update_portfolio_assumption(schedule_status="active")`.
+their latest runs instead.
 
 ## A list that isn't saved
 

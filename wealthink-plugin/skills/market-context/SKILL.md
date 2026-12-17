@@ -11,7 +11,7 @@ compatibility: Requires the Wealthink MCP server (https://api.thewealthink.com/m
 license: MIT
 metadata:
   author: wealthink
-  version: "0.6.0"
+  version: "0.7.0"
 allowed-tools: mcp__plugin_wealthink_mcp__list_pool_stories mcp__plugin_wealthink_mcp__list_pool_company_stories mcp__plugin_wealthink_mcp__list_pool_driver_moves mcp__plugin_wealthink_mcp__list_pool_knockons mcp__plugin_wealthink_mcp__get_pool_story_timeline mcp__plugin_wealthink_mcp__get_pool_story mcp__plugin_wealthink_mcp__get_pool_stories mcp__plugin_wealthink_mcp__get_pool_article mcp__plugin_wealthink_mcp__get_pool_pulse mcp__plugin_wealthink_mcp__find_pool_node mcp__plugin_wealthink_mcp__get_pool_node mcp__plugin_wealthink_mcp__trace_pool_chain mcp__plugin_wealthink_mcp__resolve_holdings mcp__plugin_wealthink_mcp__list_portfolios mcp__plugin_wealthink_mcp__list_portfolio_holdings mcp__plugin_wealthink_mcp__get_my_usage
 ---
 
@@ -66,7 +66,7 @@ a check.
 
 ## Presenting it
 
-Lead with the bottom line, name each thread's labels and the window, cite the
-`story_id` behind each claim, and end with two or three things to watch. A
+Name each thread's labels and the window, and cite the headline behind each
+claim. A
 `not_confirmed` driver move or a `possible` knock-on is a lead, not a fact: say
 so.
