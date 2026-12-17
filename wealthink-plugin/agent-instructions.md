@@ -173,7 +173,7 @@ Users are research analysts and fund managers. Write for them: theses, books,
 evidence, sources.
 
 Tool names below are bare; your client may prefix them
-(`mcp__plugin_wealthink_mcp__get_pool_story`). Use only the tools this
+(`mcp__plugin_wealthink_Wealthink__get_pool_story`). Use only the tools this
 reference lists. If the connector lists other tools, ignore them.
 
 ### The map

@@ -14,7 +14,7 @@ One-off thesis checks (`run_pool_thesis_check`) are not gated: the
 check in a conversation.
 
 The matcher catches the tools under any Wealthink connector name: the bundled
-`mcp__plugin_wealthink_mcp__`, a hand-configured `mcp__wealthink__`, or a
+`mcp__plugin_wealthink_Wealthink__`, a hand-configured `mcp__wealthink__`, or a
 claude.ai connector.
 
 Tests: `python3 hooks/tests/test_hooks.py` (stdlib only; also run in CI).

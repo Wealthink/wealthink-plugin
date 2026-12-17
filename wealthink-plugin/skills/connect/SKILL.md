@@ -13,8 +13,8 @@ compatibility: Any MCP-capable agent with remote (streamable HTTP) MCP and OAuth
 license: MIT
 metadata:
   author: wealthink
-  version: "0.7.0"
-allowed-tools: mcp__plugin_wealthink_mcp__get_pool_pulse mcp__plugin_wealthink_mcp__get_my_usage mcp__plugin_wealthink_mcp__get_connection_status
+  version: "0.7.1"
+allowed-tools: mcp__plugin_wealthink_Wealthink__get_pool_pulse mcp__plugin_wealthink_Wealthink__get_my_usage mcp__plugin_wealthink_Wealthink__get_connection_status
 ---
 
 # Connect to Wealthink
@@ -64,12 +64,12 @@ The plugin loads when Claude Code starts. Tell the user:
 
 1. Exit Claude Code and start it again with `claude --continue`, so this
    conversation carries on.
-2. Run `/mcp`, choose **`plugin:wealthink:mcp`**, then **Authenticate**, and
+2. Run `/mcp`, choose **`plugin:wealthink:Wealthink`**, then **Authenticate**, and
    sign in in the browser.
 3. Come back and say "done".
 
-The server is listed as `plugin:wealthink:mcp`, not `wealthink`; its tools are
-`mcp__plugin_wealthink_mcp__<tool>`. Don't also add a separate `wealthink`
+The server is listed as `plugin:wealthink:Wealthink`, not `wealthink`; its tools are
+`mcp__plugin_wealthink_Wealthink__<tool>`. Don't also add a separate `wealthink`
 server: the user would see every tool twice.
 
 ### Claude.ai, Claude Desktop, Cowork
@@ -209,7 +209,7 @@ many stories landed and skip the sector. Then offer the starting points:
 ## Troubleshooting
 
 - **401 / "not authenticated" / token expired**: re-run the client's
-  authenticate or login step. In Claude Code, `/mcp` → `plugin:wealthink:mcp`
+  authenticate or login step. In Claude Code, `/mcp` → `plugin:wealthink:Wealthink`
   → **Re-authenticate**.
 - **The server isn't listed**: the config wasn't loaded. Restart the client,
   and check the config file and server name. In Claude Code, `claude plugin list`

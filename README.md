@@ -87,7 +87,7 @@ claude plugin install wealthink@wealthink
 ```
 
 Restart Claude Code (`claude --continue` keeps your conversation), run `/mcp`,
-choose **`plugin:wealthink:mcp`**, then **Authenticate**.
+choose **`plugin:wealthink:Wealthink`**, then **Authenticate**.
 
 This brings the MCP server, all the skills, the `/wealthink` command and a
 hook that asks before scheduling paid portfolio checks.

@@ -26,7 +26,7 @@ claude plugin install wealthink@wealthink
 
 (or `/plugin marketplace add …` and `/plugin install …` inside Claude Code).
 Restart Claude Code, then connect: run `/mcp`, choose
-**`plugin:wealthink:mcp`**, then **Authenticate**.
+**`plugin:wealthink:Wealthink`**, then **Authenticate**.
 OAuth opens in your browser; there is no token to copy and no password to type.
 
 **Claude Desktop / claude.ai / Cowork**: go to **Customize → Plugins**, add the

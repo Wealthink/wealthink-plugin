@@ -19,7 +19,7 @@ import sys
 
 HOOKS = pathlib.Path(__file__).resolve().parent.parent
 SCRIPTS = HOOKS / "scripts"
-PREFIX = "mcp__plugin_wealthink_mcp__"
+PREFIX = "mcp__plugin_wealthink_Wealthink__"
 ADD = PREFIX + "add_portfolio_assumption"
 UPDATE = PREFIX + "update_portfolio_assumption"
 
@@ -187,7 +187,7 @@ def _():
     out = run("session_start.py", {})
     assert out["hookEventName"] == "SessionStart", out
     ctx = out["additionalContext"]
-    for needle in ("plugin:wealthink:mcp", "thesis-check", "portfolio-monitor", "market-context",
+    for needle in ("plugin:wealthink:Wealthink", "thesis-check", "portfolio-monitor", "market-context",
                    "check_prices", "wallet", "run_pool_thesis_check"):
         assert needle in ctx, (needle, ctx)
     for stale in ("weekly", "Starter", "coherence", "Pro and above"):

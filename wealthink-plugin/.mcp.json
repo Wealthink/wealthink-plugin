@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "mcp": {
+    "Wealthink": {
       "type": "http",
       "url": "https://api.thewealthink.com/mcp"
     }
