@@ -102,6 +102,8 @@ not that none are left.
 - Then the challenging stories and the supporting stories, each grouped by
   event: up to 3 a side, indirect ones included, and offer the rest. Give
   strength as Direct, Clear or Indirect (high, medium, low).
+- Then interpret the result for the user in their context (their position,
+  holdings or question), marked as your reading.
 - Card or not: say what was charged (`charged_inr`; nothing when `null`).
 - Never call the view right or wrong, and never say the events lean for or
   against it.
@@ -354,6 +356,8 @@ not that none are left.
 - Then the challenging stories and the supporting stories, each grouped by
   event: up to 3 a side, indirect ones included, and offer the rest. Give
   strength as Direct, Clear or Indirect (high, medium, low).
+- Then interpret the result for the user in their context (their position,
+  holdings or question), marked as your reading.
 - Card or not: say what was charged (`charged_inr`; nothing when `null`).
 - Never call the view right or wrong, and never say the events lean for or
   against it.
