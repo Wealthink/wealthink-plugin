@@ -31,13 +31,6 @@ it, and mark that as your reading.
 Tools and the data model: `wealthink-reference`; payload sample in its
 `references/data-model.md`.
 
-| Tool | Params | Returns |
-|---|---|---|
-| `run_pool_thesis_check` | `statement` (≤ 200 characters), `window` (`24h`, `72h`, `7d`, `30d`; omit for the default), `company_isin` (don't pass it; see below) | Stories searched; leads by strength, driver, sector, part and company; the strongest leads each side with evidence; close calls; what was charged. Or a refusal with a suggested reword |
-| `list_pool_thesis_checks` | `limit`, `cursor` | The user's past checks, newest first, with statement, window, challenge and support counts, stories searched |
-| `get_pool_thesis_check` | `check_id` | One past check, as `run_pool_thesis_check` returned it |
-| `get_pool_thesis_check_evidence` | `check_id`; optional `node_id`, `relation` (`names` / `reaches`), `stance`, `strength`, `sort`, `limit` | The stories behind a count: evidence sentence, stance, strength, nodes, reasoning, story id. Free |
-
 ## Cost
 
 Every plan can run checks, for any window in `check_windows`. Each check is
@@ -84,35 +77,26 @@ not that none are left.
 
 ## Reading the result
 
-1. **What was read**: `stories_searched` and the window. With `company_isin`,
-   say "searched N stories that name <company>".
-2. **`about`**: the nodes the statement was read as naming. If the
+1. **`about`**: the nodes the statement was read as naming. If the
    statement's subject is missing, say the check wasn't anchored on it and
    offer a reword that names it.
-3. **`by_strength` first.** Strength is how directly a story bears on the
+2. **`by_strength` first.** Strength is how directly a story bears on the
    statement, not how much it matters. Low strength holds the indirect,
    value-chain leads, which are often the useful ones: read them.
-4. **Totals count stories, not events.** Several stories can report one event.
+3. **Totals count stories, not events.** Several stories can report one event.
    Group them, count the event once, and say "n reports". Don't headline the
    raw `challenge` / `support` totals or the `counts` string.
-5. **Read each lead's `evidence` sentence.** Don't drop a lead because its
+4. **Read each lead's `evidence` sentence.** Don't drop a lead because its
    strength is low: it is usually an indirect hit. If a lead's evidence reads
    the opposite way to its side, keep it there and offer to report it
    (`submit_feedback`).
-6. **`reasoning`** says what the story does to its nodes, not its link to the
+5. **`reasoning`** says what the story does to its nodes, not its link to the
    statement. The link is your reading: mark it as your inference.
-7. **`names` and `reaches`** per node: `names` counts stories that name the
-   node; `reaches` counts stories that reach it only through a knock-on.
-8. **Few or no leads** means no leads in this window, not that the view is
+6. **Few or no leads** means no leads in this window, not that the view is
    safe. If the window holds stories on the statement's driver or industry that
    the check didn't return (`list_pool_driver_moves`, `list_pool_stories`),
    show them as context, labelled as such, and offer a reworded check or a
    longer window with its price.
-9. **`worth_a_look`** holds close calls: show them as close calls.
-
-Drill into a count with `get_pool_thesis_check_evidence`: by `node_id` for one
-driver, sector, part or company; by `stance`; by `strength=low` for the
-indirect leads.
 
 ## Presenting it
 
@@ -122,18 +106,15 @@ indirect leads.
 - Otherwise lead with what was read (stories, window, scope) and `by_strength`.
 - Then the challenging stories and the supporting stories, each grouped by
   event: up to 3 a side, indirect ones included, and offer the rest. Give
-  publisher, `[headline](url)` or the evidence sentence, and strength as
-  Direct, Clear or Indirect (high, medium, low).
+  strength as Direct, Clear or Indirect (high, medium, low).
+- Then interpret the result for the user in their context (their position,
+  holdings or question), marked as your reading.
 - Card or not: say what was charged (`charged_inr`; nothing when `null`).
 - Never call the view right or wrong, and never say the events lean for or
-  against it. A stored check doesn't change; a different wording is a new
-  check.
+  against it.
 
 ## Errors
 
 - **402 `WALLET_INSUFFICIENT`**: nothing ran and nothing was charged. Tell the
   user the wallet needs a top-up at https://app.thewealthink.com/settings/billing,
   and that a shorter window costs less. Don't retry.
-- **402 `PLAN_REQUIRED`**: relay the message once; don't retry.
-- **422 refusal**: offer the reword it suggests.
-- **429 `PLAN_LIMIT_REACHED`**: a limit is used up until `resets_at`.

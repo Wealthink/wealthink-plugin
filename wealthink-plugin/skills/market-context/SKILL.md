@@ -66,7 +66,7 @@ a check.
 
 ## Presenting it
 
-Lead with the bottom line, name each thread's labels and the window, cite the
-headline behind each claim, and end with two or three things to watch. A
+Name each thread's labels and the window, and cite the headline behind each
+claim. A
 `not_confirmed` driver move or a `possible` knock-on is a lead, not a fact: say
 so.
