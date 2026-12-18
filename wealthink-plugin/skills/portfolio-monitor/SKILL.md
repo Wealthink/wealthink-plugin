@@ -13,7 +13,7 @@ compatibility: Requires the Wealthink MCP server (https://api.thewealthink.com/m
 license: MIT
 metadata:
   author: wealthink
-  version: "0.7.0"
+  version: "0.8.0"
 allowed-tools: mcp__plugin_wealthink_mcp__resolve_holdings mcp__plugin_wealthink_mcp__list_portfolios mcp__plugin_wealthink_mcp__get_portfolio mcp__plugin_wealthink_mcp__list_portfolio_holdings mcp__plugin_wealthink_mcp__list_portfolio_changes mcp__plugin_wealthink_mcp__list_portfolio_assumptions mcp__plugin_wealthink_mcp__list_assumption_runs mcp__plugin_wealthink_mcp__get_assumption_run mcp__plugin_wealthink_mcp__get_my_usage
 ---
 
@@ -25,16 +25,30 @@ schedule. Each run reads the events in its window and reports new stories
 that challenge or support it. Read `thesis-check` for how to write a statement and how to
 read a result; an assumption follows the same rules.
 
+## Holdings
+
+- Add holdings by the names the user gives (`add_portfolio_holdings`); no
+  step comes first. Each comes back with a suggested match to Wealthink's
+  news graph, or none: both are fine. A holding with no match still takes
+  assumptions, and its checks read all the news under its own name.
+- Don't ask the user to settle matches before going on. Mention a match only
+  if it looks wrong, then fix it with `update_portfolio_holding` (`isin`).
+  Ambiguous holdings carry `candidates`: offer them only if it helps.
+- `resolve_holdings` is for "which of these does Wealthink link?" without
+  saving; it is never a step before adding.
+
 ## Assumptions
 
 - **What to write**: one claim per assumption, as an expectation, naming the
-  industry or driver with the map's labels. Don't repeat the company name:
-  the server puts it in front, and it counts towards the 200 characters. A run
-  reads all the events in its window, including events that reach the company
-  through its industry and inputs.
+  industry or driver with the map's labels. Don't repeat the holding's name:
+  the server puts it (or its match's name) in front, and it counts towards the
+  200 characters. A run reads all the events in its window, including events
+  that reach the holding through its industry and inputs. Any security works
+  (a company, an ETF, a bond, gold, a fund); Wealthink's news graph links
+  listed Indian companies today, and the rest are read by their names.
 - **A theme with no single holding** (or a fund's thesis): add a holding named
   after the theme, mark it `not_covered`, and save the assumption on it. On a
-  company's holding, the check is about that company.
+  matched holding, the check is about what it is matched to.
 
 ## Cost and schedule
 
@@ -58,8 +72,9 @@ assumption is free.
   schedule; that prompt comes from the plugin, not from Wealthink. If it is
   declined, save the assumption with `scheduled=false` and say how to turn the
   schedule on later.
-- No tool shows the wallet balance. If a run is skipped or a call returns 402
-  `WALLET_INSUFFICIENT`, point the user to
+- `get_my_usage` → `wallet` shows the balance that pays for runs. If a run is
+  skipped or a call returns 402 `WALLET_INSUFFICIENT`, say what the run costs
+  and what the wallet holds, and point the user to
   https://app.thewealthink.com/settings/billing.
 
 ## Reading runs
@@ -87,8 +102,8 @@ may have changed the portfolio: read it again (`get_portfolio`,
 assumption you were writing changed, show the user what changed and write only
 after they confirm; if it didn't, write again with the new version. `delete_portfolio` and
 `delete_portfolio_assumption` return nothing: read the portfolio again before
-the next write. Unmatched holdings are matched again on each read, which can
-raise the version: use the one the read returns.
+the next write. Unmatched holdings get a fresh suggestion on each read; that
+doesn't change the version.
 
 ## Confirm first
 
@@ -102,6 +117,7 @@ their latest runs instead.
 
 ## A list that isn't saved
 
-When the user shares holdings without wanting a portfolio, `resolve_holdings`
-them, then brief the book with `market-context` (grouped by sector and part).
+When the user shares holdings without wanting a portfolio, brief the book with
+`market-context` (grouped by sector and part); `resolve_holdings` suggests the
+matches for that, without saving anything.
 Offer to save it only if they want it watched.

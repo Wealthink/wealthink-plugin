@@ -30,12 +30,15 @@ detail.
 
 Every plan can run checks, for any window in `check_windows`. Each check is
 charged to the organisation's wallet at its window's price, and only when it
-finds evidence. Read `get_my_usage`: `check_prices` (before GST),
-`check_default_window` and `check_windows`. Never quote a price from memory.
+finds evidence. Read `get_my_usage`: `check_prices`, `check_default_window`,
+`check_windows` and `wallet`. Never quote a price from memory.
 
-No tool shows the wallet balance. In `get_my_usage`, a `thesis_checks` meter
-with `limit` 0 and `overage: "wallet"` means checks are paid from the wallet,
-not that none are left.
+The price is the whole charge: GST was paid once, when the wallet was loaded,
+and a check never adds it. `wallet.balance_inr` is what the organisation can
+spend now; `granted_inr` is the part of it Wealthink granted, spent first and
+gone after `granted_expires_at` (money paid in, `paid_in_inr`, never expires).
+`held_inr` is held for checks still running. Say "wallet balance", not
+"credits", unless you mean the granted part.
 
 ## When to run one (`thesis-check`)
 
@@ -43,7 +46,9 @@ not that none are left.
   statement as you would write it, the window and its price.
 - **Before the first paid check in a conversation, wait for the user's yes** to
   the statement, window and price. After that, for further checks in the same
-  conversation, state the statement, window and price, then run.
+  conversation, state the statement, window and price, then run. When you
+  call the tool, say in your own words that the user confirmed that price:
+  an app's approval prompt (claude.ai, ChatGPT) reads it.
 - Never offer a check on a plain "what's happening" question with no view in
   it, not even as "if you hold a view, I can check it".
 - If the user already has a check on that view (`list_pool_thesis_checks`),
@@ -130,8 +135,9 @@ assumption is free.
   schedule; that prompt comes from the plugin, not from Wealthink. If it is
   declined, save the assumption with `scheduled=false` and say how to turn the
   schedule on later.
-- No tool shows the wallet balance. If a run is skipped or a call returns 402
-  `WALLET_INSUFFICIENT`, point the user to
+- `get_my_usage` → `wallet` shows the balance that pays for runs. If a run is
+  skipped or a call returns 402 `WALLET_INSUFFICIENT`, say what the run costs
+  and what the wallet holds, and point the user to
   https://app.thewealthink.com/settings/billing.
 
 ## Confirm first (`portfolio-monitor`)
@@ -284,12 +290,15 @@ Tools and the data model: `wealthink-reference`; payload sample in its
 
 Every plan can run checks, for any window in `check_windows`. Each check is
 charged to the organisation's wallet at its window's price, and only when it
-finds evidence. Read `get_my_usage`: `check_prices` (before GST),
-`check_default_window` and `check_windows`. Never quote a price from memory.
+finds evidence. Read `get_my_usage`: `check_prices`, `check_default_window`,
+`check_windows` and `wallet`. Never quote a price from memory.
 
-No tool shows the wallet balance. In `get_my_usage`, a `thesis_checks` meter
-with `limit` 0 and `overage: "wallet"` means checks are paid from the wallet,
-not that none are left.
+The price is the whole charge: GST was paid once, when the wallet was loaded,
+and a check never adds it. `wallet.balance_inr` is what the organisation can
+spend now; `granted_inr` is the part of it Wealthink granted, spent first and
+gone after `granted_expires_at` (money paid in, `paid_in_inr`, never expires).
+`held_inr` is held for checks still running. Say "wallet balance", not
+"credits", unless you mean the granted part.
 
 ### When to run one
 
@@ -297,7 +306,9 @@ not that none are left.
   statement as you would write it, the window and its price.
 - **Before the first paid check in a conversation, wait for the user's yes** to
   the statement, window and price. After that, for further checks in the same
-  conversation, state the statement, window and price, then run.
+  conversation, state the statement, window and price, then run. When you
+  call the tool, say in your own words that the user confirmed that price:
+  an app's approval prompt (claude.ai, ChatGPT) reads it.
 - Never offer a check on a plain "what's happening" question with no view in
   it, not even as "if you hold a view, I can check it".
 - If the user already has a check on that view (`list_pool_thesis_checks`),
@@ -378,16 +389,30 @@ schedule. Each run reads the events in its window and reports new stories
 that challenge or support it. Read `thesis-check` for how to write a statement and how to
 read a result; an assumption follows the same rules.
 
+### Holdings
+
+- Add holdings by the names the user gives (`add_portfolio_holdings`); no
+  step comes first. Each comes back with a suggested match to Wealthink's
+  news graph, or none: both are fine. A holding with no match still takes
+  assumptions, and its checks read all the news under its own name.
+- Don't ask the user to settle matches before going on. Mention a match only
+  if it looks wrong, then fix it with `update_portfolio_holding` (`isin`).
+  Ambiguous holdings carry `candidates`: offer them only if it helps.
+- `resolve_holdings` is for "which of these does Wealthink link?" without
+  saving; it is never a step before adding.
+
 ### Assumptions
 
 - **What to write**: one claim per assumption, as an expectation, naming the
-  industry or driver with the map's labels. Don't repeat the company name:
-  the server puts it in front, and it counts towards the 200 characters. A run
-  reads all the events in its window, including events that reach the company
-  through its industry and inputs.
+  industry or driver with the map's labels. Don't repeat the holding's name:
+  the server puts it (or its match's name) in front, and it counts towards the
+  200 characters. A run reads all the events in its window, including events
+  that reach the holding through its industry and inputs. Any security works
+  (a company, an ETF, a bond, gold, a fund); Wealthink's news graph links
+  listed Indian companies today, and the rest are read by their names.
 - **A theme with no single holding** (or a fund's thesis): add a holding named
   after the theme, mark it `not_covered`, and save the assumption on it. On a
-  company's holding, the check is about that company.
+  matched holding, the check is about what it is matched to.
 
 ### Cost and schedule
 
@@ -411,8 +436,9 @@ assumption is free.
   schedule; that prompt comes from the plugin, not from Wealthink. If it is
   declined, save the assumption with `scheduled=false` and say how to turn the
   schedule on later.
-- No tool shows the wallet balance. If a run is skipped or a call returns 402
-  `WALLET_INSUFFICIENT`, point the user to
+- `get_my_usage` → `wallet` shows the balance that pays for runs. If a run is
+  skipped or a call returns 402 `WALLET_INSUFFICIENT`, say what the run costs
+  and what the wallet holds, and point the user to
   https://app.thewealthink.com/settings/billing.
 
 ### Reading runs
@@ -440,8 +466,8 @@ may have changed the portfolio: read it again (`get_portfolio`,
 assumption you were writing changed, show the user what changed and write only
 after they confirm; if it didn't, write again with the new version. `delete_portfolio` and
 `delete_portfolio_assumption` return nothing: read the portfolio again before
-the next write. Unmatched holdings are matched again on each read, which can
-raise the version: use the one the read returns.
+the next write. Unmatched holdings get a fresh suggestion on each read; that
+doesn't change the version.
 
 ### Confirm first
 
@@ -455,8 +481,9 @@ their latest runs instead.
 
 ### A list that isn't saved
 
-When the user shares holdings without wanting a portfolio, `resolve_holdings`
-them, then brief the book with `market-context` (grouped by sector and part).
+When the user shares holdings without wanting a portfolio, brief the book with
+`market-context` (grouped by sector and part); `resolve_holdings` suggests the
+matches for that, without saving anything.
 Offer to save it only if they want it watched.
 
 ---
@@ -498,7 +525,8 @@ direction of a driver's move when you describe its knock-on.
 - **A list the user pastes**: `resolve_holdings`, then group the matched
   names by sector and part, and pull the part, sector and driver rings once
   per group rather than once per name. Then go to company stories only for the
-  names with events. Say which holdings weren't matched (funds, unlisted).
+  names with events. Holdings with no suggested match (funds, unlisted,
+themes) are read through their own names: say so, not that they are missing.
 
 ### When the user has a view
 

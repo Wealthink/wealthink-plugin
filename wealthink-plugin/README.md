@@ -85,6 +85,11 @@ not listed here.
   window, price per run and monthly maximum before scheduling. In Claude Code a
   `PreToolUse` hook also asks before any call that starts or changes a paid
   schedule; see `hooks/README.md`.
+- **Set the app's permissions once.** In claude.ai and ChatGPT every tool
+  starts on "Needs approval". Set Read-only tools to "Always allow" (free) and
+  keep the paid ones (Run a Thesis Check, Run an assumption now, Add an
+  assumption) on "Needs approval": see
+  https://www.thewealthink.com/docs/mcp#permissions.
 - **Story opens can be metered.** Where `get_my_usage` shows a limit, the
   skills read lists, timelines and graph answers first and open only the
   stories they quote.

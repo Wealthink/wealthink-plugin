@@ -11,7 +11,7 @@ compatibility: Requires the Wealthink MCP server (https://api.thewealthink.com/m
 license: MIT
 metadata:
   author: wealthink
-  version: "0.7.0"
+  version: "0.8.0"
 allowed-tools: mcp__plugin_wealthink_mcp__list_pool_stories mcp__plugin_wealthink_mcp__list_pool_company_stories mcp__plugin_wealthink_mcp__list_pool_driver_moves mcp__plugin_wealthink_mcp__list_pool_knockons mcp__plugin_wealthink_mcp__get_pool_story_timeline mcp__plugin_wealthink_mcp__get_pool_story mcp__plugin_wealthink_mcp__get_pool_stories mcp__plugin_wealthink_mcp__get_pool_article mcp__plugin_wealthink_mcp__get_pool_pulse mcp__plugin_wealthink_mcp__find_pool_node mcp__plugin_wealthink_mcp__get_pool_node mcp__plugin_wealthink_mcp__trace_pool_chain mcp__plugin_wealthink_mcp__resolve_holdings mcp__plugin_wealthink_mcp__list_portfolios mcp__plugin_wealthink_mcp__list_portfolio_holdings mcp__plugin_wealthink_mcp__get_my_usage
 ---
 
@@ -52,7 +52,8 @@ direction of a driver's move when you describe its knock-on.
 - **A list the user pastes**: `resolve_holdings`, then group the matched
   names by sector and part, and pull the part, sector and driver rings once
   per group rather than once per name. Then go to company stories only for the
-  names with events. Say which holdings weren't matched (funds, unlisted).
+  names with events. Holdings with no suggested match (funds, unlisted,
+themes) are read through their own names: say so, not that they are missing.
 
 ## When the user has a view
 

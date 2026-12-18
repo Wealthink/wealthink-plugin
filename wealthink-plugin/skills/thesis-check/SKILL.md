@@ -12,7 +12,7 @@ compatibility: Requires the Wealthink MCP server (https://api.thewealthink.com/m
 license: MIT
 metadata:
   author: wealthink
-  version: "0.7.0"
+  version: "0.8.0"
 allowed-tools: mcp__plugin_wealthink_mcp__list_pool_thesis_checks mcp__plugin_wealthink_mcp__get_pool_thesis_check mcp__plugin_wealthink_mcp__get_pool_thesis_check_evidence mcp__plugin_wealthink_mcp__get_my_usage mcp__plugin_wealthink_mcp__list_pool_driver_moves mcp__plugin_wealthink_mcp__list_pool_stories
 ---
 
@@ -35,12 +35,15 @@ Tools and the data model: `wealthink-reference`; payload sample in its
 
 Every plan can run checks, for any window in `check_windows`. Each check is
 charged to the organisation's wallet at its window's price, and only when it
-finds evidence. Read `get_my_usage`: `check_prices` (before GST),
-`check_default_window` and `check_windows`. Never quote a price from memory.
+finds evidence. Read `get_my_usage`: `check_prices`, `check_default_window`,
+`check_windows` and `wallet`. Never quote a price from memory.
 
-No tool shows the wallet balance. In `get_my_usage`, a `thesis_checks` meter
-with `limit` 0 and `overage: "wallet"` means checks are paid from the wallet,
-not that none are left.
+The price is the whole charge: GST was paid once, when the wallet was loaded,
+and a check never adds it. `wallet.balance_inr` is what the organisation can
+spend now; `granted_inr` is the part of it Wealthink granted, spent first and
+gone after `granted_expires_at` (money paid in, `paid_in_inr`, never expires).
+`held_inr` is held for checks still running. Say "wallet balance", not
+"credits", unless you mean the granted part.
 
 ## When to run one
 
@@ -48,7 +51,9 @@ not that none are left.
   statement as you would write it, the window and its price.
 - **Before the first paid check in a conversation, wait for the user's yes** to
   the statement, window and price. After that, for further checks in the same
-  conversation, state the statement, window and price, then run.
+  conversation, state the statement, window and price, then run. When you
+  call the tool, say in your own words that the user confirmed that price:
+  an app's approval prompt (claude.ai, ChatGPT) reads it.
 - Never offer a check on a plain "what's happening" question with no view in
   it, not even as "if you hold a view, I can check it".
 - If the user already has a check on that view (`list_pool_thesis_checks`),
