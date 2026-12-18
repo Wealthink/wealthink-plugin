@@ -58,8 +58,9 @@ assumption is free.
   schedule; that prompt comes from the plugin, not from Wealthink. If it is
   declined, save the assumption with `scheduled=false` and say how to turn the
   schedule on later.
-- No tool shows the wallet balance. If a run is skipped or a call returns 402
-  `WALLET_INSUFFICIENT`, point the user to
+- `get_my_usage` → `wallet` shows the balance that pays for runs. If a run is
+  skipped or a call returns 402 `WALLET_INSUFFICIENT`, say what the run costs
+  and what the wallet holds, and point the user to
   https://app.thewealthink.com/settings/billing.
 
 ## Reading runs

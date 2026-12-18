@@ -30,12 +30,15 @@ detail.
 
 Every plan can run checks, for any window in `check_windows`. Each check is
 charged to the organisation's wallet at its window's price, and only when it
-finds evidence. Read `get_my_usage`: `check_prices` (before GST),
-`check_default_window` and `check_windows`. Never quote a price from memory.
+finds evidence. Read `get_my_usage`: `check_prices`, `check_default_window`,
+`check_windows` and `wallet`. Never quote a price from memory.
 
-No tool shows the wallet balance. In `get_my_usage`, a `thesis_checks` meter
-with `limit` 0 and `overage: "wallet"` means checks are paid from the wallet,
-not that none are left.
+The price is the whole charge: GST was paid once, when the wallet was loaded,
+and a check never adds it. `wallet.balance_inr` is what the organisation can
+spend now; `granted_inr` is the part of it Wealthink granted, spent first and
+gone after `granted_expires_at` (money paid in, `paid_in_inr`, never expires).
+`held_inr` is held for checks still running. Say "wallet balance", not
+"credits", unless you mean the granted part.
 
 ## When to run one (`thesis-check`)
 
@@ -130,8 +133,9 @@ assumption is free.
   schedule; that prompt comes from the plugin, not from Wealthink. If it is
   declined, save the assumption with `scheduled=false` and say how to turn the
   schedule on later.
-- No tool shows the wallet balance. If a run is skipped or a call returns 402
-  `WALLET_INSUFFICIENT`, point the user to
+- `get_my_usage` → `wallet` shows the balance that pays for runs. If a run is
+  skipped or a call returns 402 `WALLET_INSUFFICIENT`, say what the run costs
+  and what the wallet holds, and point the user to
   https://app.thewealthink.com/settings/billing.
 
 ## Confirm first (`portfolio-monitor`)
@@ -284,12 +288,15 @@ Tools and the data model: `wealthink-reference`; payload sample in its
 
 Every plan can run checks, for any window in `check_windows`. Each check is
 charged to the organisation's wallet at its window's price, and only when it
-finds evidence. Read `get_my_usage`: `check_prices` (before GST),
-`check_default_window` and `check_windows`. Never quote a price from memory.
+finds evidence. Read `get_my_usage`: `check_prices`, `check_default_window`,
+`check_windows` and `wallet`. Never quote a price from memory.
 
-No tool shows the wallet balance. In `get_my_usage`, a `thesis_checks` meter
-with `limit` 0 and `overage: "wallet"` means checks are paid from the wallet,
-not that none are left.
+The price is the whole charge: GST was paid once, when the wallet was loaded,
+and a check never adds it. `wallet.balance_inr` is what the organisation can
+spend now; `granted_inr` is the part of it Wealthink granted, spent first and
+gone after `granted_expires_at` (money paid in, `paid_in_inr`, never expires).
+`held_inr` is held for checks still running. Say "wallet balance", not
+"credits", unless you mean the granted part.
 
 ### When to run one
 
@@ -411,8 +418,9 @@ assumption is free.
   schedule; that prompt comes from the plugin, not from Wealthink. If it is
   declined, save the assumption with `scheduled=false` and say how to turn the
   schedule on later.
-- No tool shows the wallet balance. If a run is skipped or a call returns 402
-  `WALLET_INSUFFICIENT`, point the user to
+- `get_my_usage` → `wallet` shows the balance that pays for runs. If a run is
+  skipped or a call returns 402 `WALLET_INSUFFICIENT`, say what the run costs
+  and what the wallet holds, and point the user to
   https://app.thewealthink.com/settings/billing.
 
 ### Reading runs

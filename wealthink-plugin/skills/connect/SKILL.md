@@ -189,11 +189,12 @@ says they're done (in Claude Code, after the restart).
 Call `get_my_usage`, then `get_pool_pulse`. Tell the user, in two lines, what
 is live, calling the plan by `plan_name` (never `plan`). Build the first line
 from `get_my_usage`: the reading history (`history_days`), the story-open limit
-only if `meters.story_opens` has one, and the thesis-check prices
-(`check_prices`, before GST, paid from the wallet). For example:
+only if `meters.story_opens` has one, the thesis-check prices
+(`check_prices`, what a check takes from the wallet) and the wallet balance
+(`wallet.balance_inr`, when there is a `wallet`). For example:
 
 ```
-Connected to Wealthink on the <plan_name> plan: the last <history_days> days of stories; thesis checks from ₹<24h price> (24h) to ₹<30d price> (30d) from your wallet.
+Connected to Wealthink on the <plan_name> plan: the last <history_days> days of stories; thesis checks from ₹<24h price> (24h) to ₹<30d price> (30d) from your wallet, which holds ₹<balance>.
 Today: <n> stories in the last 24 h. <Sector> had the most one-sided events (<k> stories hurt it), mostly from <driver or event>.
 ```
 
