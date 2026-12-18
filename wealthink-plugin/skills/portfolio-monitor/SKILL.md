@@ -40,13 +40,15 @@ read a result; an assumption follows the same rules.
 ## Assumptions
 
 - **What to write**: one claim per assumption, as an expectation, naming the
-  industry or driver with the map's labels. Don't repeat the company name:
-  the server puts it in front, and it counts towards the 200 characters. A run
-  reads all the events in its window, including events that reach the company
-  through its industry and inputs.
+  industry or driver with the map's labels. Don't repeat the holding's name:
+  the server puts it (or its match's name) in front, and it counts towards the
+  200 characters. A run reads all the events in its window, including events
+  that reach the holding through its industry and inputs. Any security works
+  (a company, an ETF, a bond, gold, a fund); Wealthink's news graph links
+  listed Indian companies today, and the rest are read by their names.
 - **A theme with no single holding** (or a fund's thesis): add a holding named
   after the theme, mark it `not_covered`, and save the assumption on it. On a
-  company's holding, the check is about that company.
+  matched holding, the check is about what it is matched to.
 
 ## Cost and schedule
 
