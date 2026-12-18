@@ -84,6 +84,17 @@ You can't install anything from the chat. Tell the user:
 If they only want the tools: **Settings → Connectors → Add custom connector**,
 URL `https://api.thewealthink.com/mcp`.
 
+Then suggest these permissions (**Settings → Connectors → Wealthink →
+Permissions**); the app starts every tool on "Needs approval":
+
+- **Read-only tools: Always allow.** They read news, portfolios and usage, and
+  cost nothing.
+- **Run a Thesis Check, Run an assumption now, Add an assumption: Needs
+  approval.** They spend the organisation's wallet.
+- **Other write/delete tools: Needs approval.**
+
+More at https://www.thewealthink.com/docs/mcp#permissions.
+
 ### ChatGPT
 
 Setup takes three steps. ChatGPT connects to a server, with sign-in, only
