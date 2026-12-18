@@ -52,7 +52,8 @@ direction of a driver's move when you describe its knock-on.
 - **A list the user pastes**: `resolve_holdings`, then group the matched
   names by sector and part, and pull the part, sector and driver rings once
   per group rather than once per name. Then go to company stories only for the
-  names with events. Say which holdings weren't matched (funds, unlisted).
+  names with events. Holdings with no suggested match (funds, unlisted,
+themes) are read through their own names: say so, not that they are missing.
 
 ## When the user has a view
 

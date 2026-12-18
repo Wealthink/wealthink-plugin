@@ -385,6 +385,18 @@ schedule. Each run reads the events in its window and reports new stories
 that challenge or support it. Read `thesis-check` for how to write a statement and how to
 read a result; an assumption follows the same rules.
 
+### Holdings
+
+- Add holdings by the names the user gives (`add_portfolio_holdings`); no
+  step comes first. Each comes back with a suggested match to Wealthink's
+  news graph, or none: both are fine. A holding with no match still takes
+  assumptions, and its checks read all the news under its own name.
+- Don't ask the user to settle matches before going on. Mention a match only
+  if it looks wrong, then fix it with `update_portfolio_holding` (`isin`).
+  Ambiguous holdings carry `candidates`: offer them only if it helps.
+- `resolve_holdings` is for "which of these does Wealthink link?" without
+  saving; it is never a step before adding.
+
 ### Assumptions
 
 - **What to write**: one claim per assumption, as an expectation, naming the
@@ -448,8 +460,8 @@ may have changed the portfolio: read it again (`get_portfolio`,
 assumption you were writing changed, show the user what changed and write only
 after they confirm; if it didn't, write again with the new version. `delete_portfolio` and
 `delete_portfolio_assumption` return nothing: read the portfolio again before
-the next write. Unmatched holdings are matched again on each read, which can
-raise the version: use the one the read returns.
+the next write. Unmatched holdings get a fresh suggestion on each read; that
+doesn't change the version.
 
 ### Confirm first
 
@@ -463,8 +475,9 @@ their latest runs instead.
 
 ### A list that isn't saved
 
-When the user shares holdings without wanting a portfolio, `resolve_holdings`
-them, then brief the book with `market-context` (grouped by sector and part).
+When the user shares holdings without wanting a portfolio, brief the book with
+`market-context` (grouped by sector and part); `resolve_holdings` suggests the
+matches for that, without saving anything.
 Offer to save it only if they want it watched.
 
 ---
@@ -506,7 +519,8 @@ direction of a driver's move when you describe its knock-on.
 - **A list the user pastes**: `resolve_holdings`, then group the matched
   names by sector and part, and pull the part, sector and driver rings once
   per group rather than once per name. Then go to company stories only for the
-  names with events. Say which holdings weren't matched (funds, unlisted).
+  names with events. Holdings with no suggested match (funds, unlisted,
+themes) are read through their own names: say so, not that they are missing.
 
 ### When the user has a view
 

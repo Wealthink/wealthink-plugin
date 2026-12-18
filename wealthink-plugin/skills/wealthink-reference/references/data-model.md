@@ -381,8 +381,10 @@ found none.
 ]}
 ```
 
-`status` is `matched`, `ambiguous` (pick from `candidates`), `no_match` (funds,
-PMS, unlisted or unknown names) or `not_in_coverage`.
+`status` is `matched` (a suggested match), `ambiguous` (`candidates` to offer;
+picking one is optional), `no_match` (funds, PMS, unlisted or unknown names)
+or `not_in_coverage`. A match is only a suggestion: `add_portfolio_holdings`
+makes the same suggestion itself, and any holding takes assumptions.
 
 ### `list_portfolio_assumptions`
 
