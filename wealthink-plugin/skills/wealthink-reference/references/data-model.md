@@ -439,5 +439,5 @@ list, so never pass a fragment.
   Policy decision · Pricing · Data release
 - **Categories**: Company · Policy · Regulation · Macro · Commodity · Market
 - **Windows**: 24h · 72h · 7d · 30d · 90d · 1y, as far as the plan reaches
-  (`get_my_usage` → `windows`). Thesis checks take 24h · 72h · 7d · 30d
+  (`get_my_usage` → `windows`). Thesis checks take 24h · 72h · 7d · 30d · 90d
   (`check_windows`)

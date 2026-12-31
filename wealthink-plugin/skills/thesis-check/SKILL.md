@@ -12,7 +12,7 @@ compatibility: Requires the Wealthink MCP server (https://api.thewealthink.com/m
 license: MIT
 metadata:
   author: wealthink
-  version: "0.7.0"
+  version: "0.7.1"
 allowed-tools: mcp__plugin_wealthink_mcp__list_pool_thesis_checks mcp__plugin_wealthink_mcp__get_pool_thesis_check mcp__plugin_wealthink_mcp__get_pool_thesis_check_evidence mcp__plugin_wealthink_mcp__get_my_usage mcp__plugin_wealthink_mcp__list_pool_driver_moves mcp__plugin_wealthink_mcp__list_pool_stories
 ---
 
@@ -38,9 +38,9 @@ charged to the organisation's wallet at its window's price, and only when it
 finds evidence. Read `get_my_usage`: `check_prices` (before GST),
 `check_default_window` and `check_windows`. Never quote a price from memory.
 
-No tool shows the wallet balance. In `get_my_usage`, a `thesis_checks` meter
-with `limit` 0 and `overage: "wallet"` means checks are paid from the wallet,
-not that none are left.
+The wallet balance is `wallet.balance_inr` in `get_my_usage`. If the answer has
+a `thesis_checks` meter with `limit` 0 and `overage: "wallet"`, checks are paid
+from the wallet, not used up.
 
 ## When to run one
 
@@ -106,7 +106,7 @@ not that none are left.
 - Otherwise lead with what was read (stories, window, scope) and `by_strength`.
 - Then the challenging stories and the supporting stories, each grouped by
   event: up to 3 a side, indirect ones included, and offer the rest. Give
-  strength as Direct, Clear or Indirect (high, medium, low).
+  strength as High, Medium or Low.
 - Then interpret the result for the user in their context (their position,
   holdings or question), marked as your reading.
 - Card or not: say what was charged (`charged_inr`; nothing when `null`).

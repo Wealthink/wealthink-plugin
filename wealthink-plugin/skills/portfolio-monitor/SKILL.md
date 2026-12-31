@@ -13,7 +13,7 @@ compatibility: Requires the Wealthink MCP server (https://api.thewealthink.com/m
 license: MIT
 metadata:
   author: wealthink
-  version: "0.7.0"
+  version: "0.7.1"
 allowed-tools: mcp__plugin_wealthink_mcp__resolve_holdings mcp__plugin_wealthink_mcp__list_portfolios mcp__plugin_wealthink_mcp__get_portfolio mcp__plugin_wealthink_mcp__list_portfolio_holdings mcp__plugin_wealthink_mcp__list_portfolio_changes mcp__plugin_wealthink_mcp__list_portfolio_assumptions mcp__plugin_wealthink_mcp__list_assumption_runs mcp__plugin_wealthink_mcp__get_assumption_run mcp__plugin_wealthink_mcp__get_my_usage
 ---
 
@@ -43,9 +43,10 @@ wallet at its window's price, only when it finds evidence. Adding an
 assumption is free.
 
 - **Match the window to the cadence**, so no day goes unread: weekly
-  (`every_days=7`) → `7d`; daily → `24h`; every 14 or 30 days → `30d` (the
-  longest check window). Read the prices from `get_my_usage` →
-  `check_prices`.
+  (`every_days=7`) → `7d`; daily → `24h`; every 14 or 30 days → `30d`. `90d`
+  is the longest check window; offer it only with a 14 or 30 day cadence, as
+  closer runs mostly re-read the same events. Read the prices from
+  `get_my_usage` → `check_prices`.
 - **Before scheduling, tell the user** the cadence, the window, the price per
   run and the monthly maximum (price × assumptions × runs a month), and get a
   yes. The answer's `price_per_run_inr`, `effective_window` and `estimate`
@@ -58,8 +59,8 @@ assumption is free.
   schedule; that prompt comes from the plugin, not from Wealthink. If it is
   declined, save the assumption with `scheduled=false` and say how to turn the
   schedule on later.
-- No tool shows the wallet balance. If a run is skipped or a call returns 402
-  `WALLET_INSUFFICIENT`, point the user to
+- The wallet balance is `wallet.balance_inr` in `get_my_usage`. If a run is
+  skipped or a call returns 402 `WALLET_INSUFFICIENT`, point the user to
   https://app.thewealthink.com/settings/billing.
 
 ## Reading runs
