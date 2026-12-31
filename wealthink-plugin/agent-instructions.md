@@ -33,9 +33,9 @@ charged to the organisation's wallet at its window's price, and only when it
 finds evidence. Read `get_my_usage`: `check_prices` (before GST),
 `check_default_window` and `check_windows`. Never quote a price from memory.
 
-No tool shows the wallet balance. In `get_my_usage`, a `thesis_checks` meter
-with `limit` 0 and `overage: "wallet"` means checks are paid from the wallet,
-not that none are left.
+The wallet balance is `wallet.balance_inr` in `get_my_usage`. If the answer has
+a `thesis_checks` meter with `limit` 0 and `overage: "wallet"`, checks are paid
+from the wallet, not used up.
 
 ## When to run one (`thesis-check`)
 
@@ -101,7 +101,7 @@ not that none are left.
 - Otherwise lead with what was read (stories, window, scope) and `by_strength`.
 - Then the challenging stories and the supporting stories, each grouped by
   event: up to 3 a side, indirect ones included, and offer the rest. Give
-  strength as Direct, Clear or Indirect (high, medium, low).
+  strength as High, Medium or Low.
 - Then interpret the result for the user in their context (their position,
   holdings or question), marked as your reading.
 - Card or not: say what was charged (`charged_inr`; nothing when `null`).
@@ -115,9 +115,10 @@ wallet at its window's price, only when it finds evidence. Adding an
 assumption is free.
 
 - **Match the window to the cadence**, so no day goes unread: weekly
-  (`every_days=7`) → `7d`; daily → `24h`; every 14 or 30 days → `30d` (the
-  longest check window). Read the prices from `get_my_usage` →
-  `check_prices`.
+  (`every_days=7`) → `7d`; daily → `24h`; every 14 or 30 days → `30d`. `90d`
+  is the longest check window; offer it only with a 14 or 30 day cadence, as
+  closer runs mostly re-read the same events. Read the prices from
+  `get_my_usage` → `check_prices`.
 - **Before scheduling, tell the user** the cadence, the window, the price per
   run and the monthly maximum (price × assumptions × runs a month), and get a
   yes. The answer's `price_per_run_inr`, `effective_window` and `estimate`
@@ -130,8 +131,8 @@ assumption is free.
   schedule; that prompt comes from the plugin, not from Wealthink. If it is
   declined, save the assumption with `scheduled=false` and say how to turn the
   schedule on later.
-- No tool shows the wallet balance. If a run is skipped or a call returns 402
-  `WALLET_INSUFFICIENT`, point the user to
+- The wallet balance is `wallet.balance_inr` in `get_my_usage`. If a run is
+  skipped or a call returns 402 `WALLET_INSUFFICIENT`, point the user to
   https://app.thewealthink.com/settings/billing.
 
 ## Confirm first (`portfolio-monitor`)
@@ -287,9 +288,9 @@ charged to the organisation's wallet at its window's price, and only when it
 finds evidence. Read `get_my_usage`: `check_prices` (before GST),
 `check_default_window` and `check_windows`. Never quote a price from memory.
 
-No tool shows the wallet balance. In `get_my_usage`, a `thesis_checks` meter
-with `limit` 0 and `overage: "wallet"` means checks are paid from the wallet,
-not that none are left.
+The wallet balance is `wallet.balance_inr` in `get_my_usage`. If the answer has
+a `thesis_checks` meter with `limit` 0 and `overage: "wallet"`, checks are paid
+from the wallet, not used up.
 
 ### When to run one
 
@@ -355,7 +356,7 @@ not that none are left.
 - Otherwise lead with what was read (stories, window, scope) and `by_strength`.
 - Then the challenging stories and the supporting stories, each grouped by
   event: up to 3 a side, indirect ones included, and offer the rest. Give
-  strength as Direct, Clear or Indirect (high, medium, low).
+  strength as High, Medium or Low.
 - Then interpret the result for the user in their context (their position,
   holdings or question), marked as your reading.
 - Card or not: say what was charged (`charged_inr`; nothing when `null`).
@@ -396,9 +397,10 @@ wallet at its window's price, only when it finds evidence. Adding an
 assumption is free.
 
 - **Match the window to the cadence**, so no day goes unread: weekly
-  (`every_days=7`) → `7d`; daily → `24h`; every 14 or 30 days → `30d` (the
-  longest check window). Read the prices from `get_my_usage` →
-  `check_prices`.
+  (`every_days=7`) → `7d`; daily → `24h`; every 14 or 30 days → `30d`. `90d`
+  is the longest check window; offer it only with a 14 or 30 day cadence, as
+  closer runs mostly re-read the same events. Read the prices from
+  `get_my_usage` → `check_prices`.
 - **Before scheduling, tell the user** the cadence, the window, the price per
   run and the monthly maximum (price × assumptions × runs a month), and get a
   yes. The answer's `price_per_run_inr`, `effective_window` and `estimate`
@@ -411,8 +413,8 @@ assumption is free.
   schedule; that prompt comes from the plugin, not from Wealthink. If it is
   declined, save the assumption with `scheduled=false` and say how to turn the
   schedule on later.
-- No tool shows the wallet balance. If a run is skipped or a call returns 402
-  `WALLET_INSUFFICIENT`, point the user to
+- The wallet balance is `wallet.balance_inr` in `get_my_usage`. If a run is
+  skipped or a call returns 402 `WALLET_INSUFFICIENT`, point the user to
   https://app.thewealthink.com/settings/billing.
 
 ### Reading runs

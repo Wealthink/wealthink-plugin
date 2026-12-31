@@ -13,7 +13,7 @@ compatibility: Any MCP-capable agent with remote (streamable HTTP) MCP and OAuth
 license: MIT
 metadata:
   author: wealthink
-  version: "0.7.0"
+  version: "0.7.1"
 allowed-tools: mcp__plugin_wealthink_mcp__get_pool_pulse mcp__plugin_wealthink_mcp__get_my_usage mcp__plugin_wealthink_mcp__get_connection_status
 ---
 
@@ -193,7 +193,7 @@ only if `meters.story_opens` has one, and the thesis-check prices
 (`check_prices`, before GST, paid from the wallet). For example:
 
 ```
-Connected to Wealthink on the <plan_name> plan: the last <history_days> days of stories; thesis checks from ₹<24h price> (24h) to ₹<30d price> (30d) from your wallet.
+Connected to Wealthink on the <plan_name> plan: the last <history_days> days of stories; thesis checks from ₹<24h price> (24h) to ₹<90d price> (90d) from your wallet.
 Today: <n> stories in the last 24 h. <Sector> had the most one-sided events (<k> stories hurt it), mostly from <driver or event>.
 ```
 
